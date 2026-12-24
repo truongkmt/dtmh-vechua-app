@@ -3,78 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ĐK Về Chùa</title>
+  <title>Đạo tràng Minh Huân - Lục Ngạn</title>
   <style>
+    :root {
+      --bg: #fff8e7;
+      --card: #ffffff;
+      --ink: #2b2112;
+      --muted: #6b5b3e;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #f3e2b3;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: sans-serif;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 12px 30px rgba(120, 72, 12, 0.08);
+    }
+    .head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+    p.sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .menu {
+      display: grid;
+      gap: 10px;
+      max-height: 65vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .status-text {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 18px 8px;
+    }
+    .error-text {
+      text-align: center;
+      font-size: 13px;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    button.choice {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: #fffdf7;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: center;
-      height: 100vh;
-      background: #f4f6f9;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
-    .box {
-      text-align: center;
-      padding: 20px;
+    button.choice:active {
+      transform: scale(0.99);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .choice-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .choice-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .choice-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .arrow {
+      color: var(--accent);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .foot {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .reset-link {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <p>Đang mở hệ thống Đăng ký...</p>
-  </div>
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwL3_sBR9Rz02c5DB9EhVXvHW_6kvqEZFnp3hsgI6lYYCD74LrbdJdkrC6MreySUdiFKg/exec";
-    const TARGET_TITLES = [
-      "Đăng ký về chùa",
-      "Đăng ký nghe học pháp",
-      "Đăng ký phát nguyện",
-      "Đăng ký tu tâm từ bi cầu nguyện chánh pháp trụ lâu dài"
-    ];
+  <div class="wrap">
+    <div class="head">
+      <div class="badge">ĐẠO TRÀNG MINH HUÂN • LỤC NGẠN</div>
+      <h1>Danh sách đăng ký</h1>
+      <p class="sub">Chạm để mở trang kết quả tương ứng</p>
+    </div>
 
-    function normalize(s) {
-      return String(s || "").trim().toLowerCase();
+    <div class="menu" id="menuList">
+      <div class="status-text">Đang tải danh sách từ API...</div>
+    </div>
+
+    <div class="foot">
+      <label>
+        <input type="checkbox" id="rememberChoice" />
+        Ghi nhớ lựa chọn lần sau
+      </label>
+      <button type="button" class="reset-link" id="resetBtn">Tải lại</button>
+    </div>
+  </div>
+
+  <script>
+    // THAY BẰNG LINK /exec CỦA WEB APP API ĐĂNG KÝ (chứa action=getLinks)
+    const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
+    const STORAGE_KEY = "dtmh_default_result_url";
+
+    function renderError(msg) {
+      document.getElementById("menuList").innerHTML = `<div class="error-text">${msg}</div>`;
     }
 
     async function loadChoicesFromApi() {
-      const res = await fetch(`${API_URL}?action=getLinks`, { cache: "no-store" });
-      const json = await res.json();
-      if (json.status !== "success" || !Array.isArray(json.data)) return;
+      const menuEl = document.getElementById("menuList");
+      if (!API_URL || API_URL.includes("YOUR_DANGKY_API_URL")) {
+        renderError("Bạn chưa điền URL API tổng vào biến API_URL trong www/index.html.");
+        return;
+      }
 
-      const menuEl = document.querySelector(".menu");
+      menuEl.innerHTML = `<div class="status-text">Đang tải danh sách từ API...</div>`;
+
+      const res = await fetch(`${API_URL}?action=getLinks`, { cache: "no-store" });
+      if (!res.ok) {
+        renderError(`Không gọi được API (HTTP ${res.status}). Kiểm tra quyền triển khai Web App (Anyone).`);
+        return;
+      }
+
+      const json = await res.json();
+      if (json.status !== "success" || !Array.isArray(json.data) || json.data.length === 0) {
+        renderError("API không trả về danh sách đăng ký hợp lệ.");
+        return;
+      }
+
       menuEl.innerHTML = "";
 
-      const matched = TARGET_TITLES
-        .map((label) => json.data.find((item) => normalize(item.title).includes(normalize(label))))
-        .filter(Boolean);
+      json.data.forEach((item) => {
+        const targetUrl = item.resultUrl || item.formUrl;
+        if (!item.title || !targetUrl) return;
 
-      const list = matched.length ? matched : json.data;
-      list.forEach((item) => {
         const btn = document.createElement("button");
         btn.className = "choice";
-        btn.innerHTML = `<span>${item.title}</span><span class="arrow">›</span>`;
+
+        const metaParts = [item.department, item.month].filter((v) => v && v !== "Khác");
+        const metaHtml = metaParts.length
+          ? `<span class="choice-meta">${metaParts.join(" • ")}</span>`
+          : "";
+
+        btn.innerHTML = `
+          <div class="choice-info">
+            <span class="choice-title">${item.title}</span>
+            ${metaHtml}
+          </div>
+          <span class="arrow">›</span>
+        `;
+
         btn.addEventListener("click", () => {
-          const targetUrl = item.formUrl || item.resultUrl;
-          if (!targetUrl) return;
           if (document.getElementById("rememberChoice")?.checked) {
-            localStorage.setItem("dtmh_default_url", targetUrl);
+            localStorage.setItem(STORAGE_KEY, targetUrl);
           }
           window.location.replace(targetUrl);
         });
+
         menuEl.appendChild(btn);
       });
+
+      if (!menuEl.children.length) {
+        renderError("Danh sách trả về không có mục nào hợp lệ (thiếu title hoặc URL kết quả).");
+      }
     }
 
-    const savedUrl = localStorage.getItem("dtmh_default_url");
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("rememberChoice").checked = false;
+      loadChoicesFromApi().catch((err) => {
+        console.error(err);
+        renderError("Lỗi kết nối mạng hoặc API không trả về JSON. Hãy bấm Tải lại.");
+      });
+    });
+
+    const savedUrl = localStorage.getItem(STORAGE_KEY);
     if (savedUrl) {
       window.location.replace(savedUrl);
     } else {
       loadChoicesFromApi().catch((err) => {
-        console.error("Không tải được danh sách đăng ký:", err);
+        console.error(err);
+        renderError("Không tải được danh sách. Kiểm tra mạng và quyền Web App (Anyone).");
       });
     }
-</script>
-
+  </script>
 </body>
 </html>
