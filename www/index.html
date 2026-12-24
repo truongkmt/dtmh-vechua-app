@@ -22,11 +22,59 @@
 </head>
 <body>
   <div class="box">
-    <p>Đang mở hệ thống Đăng ký Về chùa Tu học...</p>
+    <p>Đang mở hệ thống Đăng ký...</p>
   </div>
   <script>
-    const APP_URL = "https://script.google.com/macros/s/AKfycbwL3_sBR9Rz02c5DB9EhVXvHW_6kvqEZFnp3hsgI6lYYCD74LrbdJdkrC6MreySUdiFKg/exec";
-    window.location.replace(APP_URL);
-  </script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwL3_sBR9Rz02c5DB9EhVXvHW_6kvqEZFnp3hsgI6lYYCD74LrbdJdkrC6MreySUdiFKg/exec";
+    const TARGET_TITLES = [
+      "Đăng ký về chùa",
+      "Đăng ký nghe học pháp",
+      "Đăng ký phát nguyện",
+      "Đăng ký tu tâm từ bi cầu nguyện chánh pháp trụ lâu dài"
+    ];
+
+    function normalize(s) {
+      return String(s || "").trim().toLowerCase();
+    }
+
+    async function loadChoicesFromApi() {
+      const res = await fetch(`${API_URL}?action=getLinks`, { cache: "no-store" });
+      const json = await res.json();
+      if (json.status !== "success" || !Array.isArray(json.data)) return;
+
+      const menuEl = document.querySelector(".menu");
+      menuEl.innerHTML = "";
+
+      const matched = TARGET_TITLES
+        .map((label) => json.data.find((item) => normalize(item.title).includes(normalize(label))))
+        .filter(Boolean);
+
+      const list = matched.length ? matched : json.data;
+      list.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.innerHTML = `<span>${item.title}</span><span class="arrow">›</span>`;
+        btn.addEventListener("click", () => {
+          const targetUrl = item.formUrl || item.resultUrl;
+          if (!targetUrl) return;
+          if (document.getElementById("rememberChoice")?.checked) {
+            localStorage.setItem("dtmh_default_url", targetUrl);
+          }
+          window.location.replace(targetUrl);
+        });
+        menuEl.appendChild(btn);
+      });
+    }
+
+    const savedUrl = localStorage.getItem("dtmh_default_url");
+    if (savedUrl) {
+      window.location.replace(savedUrl);
+    } else {
+      loadChoicesFromApi().catch((err) => {
+        console.error("Không tải được danh sách đăng ký:", err);
+      });
+    }
+</script>
+
 </body>
 </html>
