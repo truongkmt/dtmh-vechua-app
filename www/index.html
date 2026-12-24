@@ -43,8 +43,11 @@
         <h1 class="h4 fw-bold mb-1">Đăng ký tu học</h1>
         <p class="mb-0 small opacity-75">Tra cứu lịch âm dương, tìm kiếm và mở nhanh link đăng ký &amp; kết quả</p>
       </div>
-      <div class="text-md-end">
+      <div class="d-flex align-items-center flex-wrap gap-2 text-md-end">
         <span class="badge bg-light text-primary px-3 py-2">Hôm nay: <span id="headerToday">--/--/----</span></span>
+        <span id="userBadge" class="badge bg-light text-dark px-3 py-2 d-none"></span>
+        <button id="btnOpenLogin" class="btn btn-sm btn-light text-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</button>
+        <button id="btnLogout" class="btn btn-sm btn-outline-light d-none">Đăng xuất</button>
       </div>
     </div>
 
@@ -113,12 +116,41 @@
     <div id="linksList" class="row g-3"></div>
   </div>
 
+  <!-- Modal Đăng nhập -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="loginForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="loginModalLabel">Đăng nhập</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="loginError" class="alert alert-danger d-none py-2"></div>
+            <div class="mb-3">
+              <label for="loginUsername" class="form-label">Tên đăng nhập</label>
+              <input type="text" class="form-control" id="loginUsername" required autocomplete="username">
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Mật khẩu</label>
+              <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn btn-primary" id="btnLoginSubmit">Đăng nhập</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     (function () {
-      // Thay bằng URL Web App Google Apps Script của bạn (Deploy với quyền Anyone)
       const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
+      const SESSION_KEY = "tu_hoc_user_session";
 
       let allItems = [];
 
@@ -128,6 +160,40 @@
       const elReset = document.getElementById("resetFilterBtn");
       const elList = document.getElementById("linksList");
       const elStatus = document.getElementById("linksStatus");
+
+      const elUserBadge = document.getElementById("userBadge");
+      const elBtnOpenLogin = document.getElementById("btnOpenLogin");
+      const elBtnLogout = document.getElementById("btnLogout");
+      const elLoginForm = document.getElementById("loginForm");
+      const elLoginError = document.getElementById("loginError");
+      const elLoginUsername = document.getElementById("loginUsername");
+      const elLoginPassword = document.getElementById("loginPassword");
+      const elBtnLoginSubmit = document.getElementById("btnLoginSubmit");
+
+      function getCurrentUser() {
+        try {
+          const data = localStorage.getItem(SESSION_KEY);
+          return data ? JSON.parse(data) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderUserUI() {
+        const user = getCurrentUser();
+        if (user) {
+          const roleText = user.role ? " (" + escapeHtml(user.role) + ")" : "";
+          elUserBadge.textContent = "Xin chào, " + (user.name || user.username || "Thành viên") + roleText;
+          elUserBadge.classList.remove("d-none");
+          elBtnLogout.classList.remove("d-none");
+          elBtnOpenLogin.classList.add("d-none");
+        } else {
+          elUserBadge.textContent = "";
+          elUserBadge.classList.add("d-none");
+          elBtnLogout.classList.add("d-none");
+          elBtnOpenLogin.classList.remove("d-none");
+        }
+      }
 
       function escapeHtml(str) {
         return String(str || "").replace(/[&<>"']/g, function (m) {
@@ -223,9 +289,9 @@
       }
 
       async function initRegisterScreen() {
-        if (!API_URL || API_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL") {
+        if (!API_URL) {
           elStatus.textContent = "Chưa cấu hình API_URL.";
-          elList.innerHTML = '<div class="col-12"><div class="alert alert-info mb-0">Vui lòng thay <code>YOUR_APPS_SCRIPT_WEB_APP_URL</code> bằng URL Web App Google Apps Script của bạn.</div></div>';
+          elList.innerHTML = '<div class="col-12"><div class="alert alert-info mb-0">Vui lòng cấu hình URL Web App Google Apps Script của bạn.</div></div>';
           return;
         }
 
@@ -256,6 +322,50 @@
         renderItems();
       });
 
+      elLoginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        elLoginError.classList.add("d-none");
+        elLoginError.textContent = "";
+        elBtnLoginSubmit.disabled = true;
+        const originalBtnText = elBtnLoginSubmit.textContent;
+        elBtnLoginSubmit.textContent = "Đang kiểm tra...";
+
+        const username = elLoginUsername.value.trim();
+        const password = elLoginPassword.value;
+
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "login", username: username, password: password })
+          });
+          const json = await res.json();
+          if (json.status === "success") {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(json.user));
+            renderUserUI();
+            const modalEl = document.getElementById("loginModal");
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modalInstance.hide();
+            elLoginForm.reset();
+          } else {
+            elLoginError.textContent = json.message || "Sai tên đăng nhập hoặc mật khẩu!";
+            elLoginError.classList.remove("d-none");
+          }
+        } catch (err) {
+          elLoginError.textContent = err.message || "Không thể kết nối đến máy chủ!";
+          elLoginError.classList.remove("d-none");
+        } finally {
+          elBtnLoginSubmit.disabled = false;
+          elBtnLoginSubmit.textContent = originalBtnText;
+        }
+      });
+
+      elBtnLogout.addEventListener("click", function () {
+        localStorage.removeItem(SESSION_KEY);
+        renderUserUI();
+      });
+
+      renderUserUI();
       initRegisterScreen();
     })();
   </script>
