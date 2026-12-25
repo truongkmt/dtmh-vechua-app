@@ -1,31 +1,41 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bs-theme="light">
 <head>
   <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đăng ký tu học</title>
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
       background-color: #f4f6f9;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Roboto", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      color: #212529;
     }
     .app-header {
-      background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+      background: linear-gradient(135deg, #0d6efd, #0a58ca);
       color: #fff;
-      border-radius: 0.75rem;
+      border-radius: 1rem;
     }
     .card {
-      border-radius: 0.75rem;
+      border-radius: 0.85rem;
+    }
+    .form-control, .form-select, .btn {
+      font-size: 1rem;
     }
     .link-card {
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .link-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+      transform: translateY(-3px);
+      box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
     }
     .table-sticky thead th {
       position: sticky;
@@ -33,42 +43,58 @@
       background-color: #f8f9fa;
       z-index: 1;
     }
+    [data-bs-theme="dark"] body { background-color: #12161c; color: #e9ecef; }
+    [data-bs-theme="dark"] .app-header { background: linear-gradient(135deg, #1b4d9c, #0f2f64); }
+    [data-bs-theme="dark"] .card, [data-bs-theme="dark"] .link-card { background-color: #1c222b !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #e9ecef; }
+    [data-bs-theme="dark"] .card-title { color: #f8f9fa !important; }
+    [data-bs-theme="dark"] .table-sticky thead th { background-color: #252c37; color: #f8f9fa; }
+    [data-bs-theme="dark"] #lunarScheduleBox { background-color: #1c222b !important; }
+    [data-bs-theme="dark"] #topNotice { background-color: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1) !important; }
+    [data-bs-theme="dark"] #topNotice .text-dark { color: #e2e8f0 !important; }
+    [data-bs-theme="dark"] .bg-white { background-color: #1c222b !important; }
+    [data-bs-theme="dark"] .badge.bg-light.text-dark, [data-bs-theme="dark"] .badge.bg-light.text-primary { background-color: #2a3342 !important; color: #f8f9fa !important; }
   </style>
 </head>
 <body>
-  <div class="container py-3 py-md-4" id="registerSelectScreen">
+  <div class="container-lg py-3 py-md-4" id="registerSelectScreen">
     <!-- Header -->
-    <div class="app-header p-3 p-md-4 mb-3 shadow-sm d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="app-header p-4 mb-3 shadow d-flex flex-wrap align-items-center justify-content-between gap-3">
       <div>
-        <h1 class="h4 fw-bold mb-1">Đăng ký tu học</h1>
-        <p class="mb-0 small opacity-75">Tra cứu lịch âm dương, tìm kiếm và mở nhanh link đăng ký &amp; kết quả</p>
+        <h1 class="fs-3 fw-bold mb-1">Đăng ký tu học</h1>
+        <p class="mb-0 fs-6 opacity-75">Tra cứu lịch âm dương, tìm kiếm và mở nhanh link đăng ký &amp; kết quả</p>
       </div>
       <div class="d-flex align-items-center flex-wrap gap-2 text-md-end">
-        <span class="badge bg-light text-primary px-3 py-2">Hôm nay: <span id="headerToday">--/--/----</span></span>
-        <span id="userBadge" class="badge bg-light text-dark px-3 py-2 d-none"></span>
-        <button id="btnOpenLogin" class="btn btn-sm btn-light text-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</button>
-        <button id="btnLogout" class="btn btn-sm btn-outline-light d-none">Đăng xuất</button>
+        <span class="badge bg-light text-primary px-3 py-2 fs-6 shadow-sm">Hôm nay: <span id="headerToday">--/--/----</span></span>
+        <span id="userBadge" class="badge bg-light text-dark px-3 py-2 fs-6 shadow-sm d-none"></span>
+        <button id="btnThemeToggle" type="button" class="btn btn-outline-light px-3 shadow-sm" title="Chuyển giao diện sáng/tối">🌙 Tối</button>
+        <button id="btnOpenLogin" class="btn btn-light text-primary fw-semibold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</button>
+        <button id="btnLogout" class="btn btn-outline-light d-none px-3">Đăng xuất</button>
       </div>
+    </div>
+
+    <!-- Banner Thông báo nổi bật -->
+    <div id="topNotice" class="alert alert-primary border-0 shadow-sm d-flex align-items-center mb-3 py-3 px-3" role="alert">
+      <div class="small text-dark"><strong>Lưu ý:</strong> Vui lòng kiểm tra kỹ ngày âm - dương tương ứng và mở đúng link đăng ký/kết quả theo từng tháng và từng ban.</div>
     </div>
 
     <!-- Thanh Lịch Âm - Dương -->
     <div class="card border-0 shadow-sm mb-3 bg-white">
-      <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div>
-          <span class="badge bg-primary me-1">Dương lịch</span>
-          <strong id="solarToday">--/--/----</strong>
-          <span class="text-muted mx-2">|</span>
-          <span class="badge bg-success me-1">Âm lịch</span>
-          <span class="text-success fw-semibold" id="lunarToday">Đang tải lịch âm...</span>
+      <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="fs-6">
+          <span class="badge bg-primary me-2 px-2 py-1">Dương lịch</span>
+          <strong id="solarToday" class="fs-6">--/--/----</strong>
+          <span class="text-muted mx-3">|</span>
+          <span class="badge bg-success me-2 px-2 py-1">Âm lịch</span>
+          <span class="text-success fw-semibold fs-6" id="lunarToday">Đang tải lịch âm...</span>
         </div>
-        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#lunarScheduleBox" aria-expanded="false" aria-controls="lunarScheduleBox">
+        <button class="btn btn-sm btn-outline-secondary px-3 py-1" type="button" data-bs-toggle="collapse" data-bs-target="#lunarScheduleBox" aria-expanded="false" aria-controls="lunarScheduleBox">
           Xem bảng lịch âm dương
         </button>
       </div>
-      <div class="collapse border-top px-3 py-2 bg-white" id="lunarScheduleBox">
-        <div class="table-responsive table-sticky" style="max-height: 240px;">
-          <table class="table table-sm table-bordered table-striped mb-0">
-            <thead>
+      <div class="collapse border-top px-4 py-3 bg-white" id="lunarScheduleBox">
+        <div class="table-responsive table-sticky" style="max-height: 260px;">
+          <table class="table table-bordered table-striped mb-0 align-middle">
+            <thead class="table-light">
               <tr>
                 <th style="width: 45%;">Dương lịch</th>
                 <th>Âm lịch</th>
@@ -83,26 +109,26 @@
     </div>
 
     <!-- Bộ lọc: Tìm kiếm + Lọc theo tháng + Lọc theo ban -->
-    <div class="card border-0 shadow-sm mb-3">
-      <div class="card-body p-3">
-        <div class="row g-2">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-4">
+        <div class="row g-3 align-items-end">
           <div class="col-12 col-md-5">
-            <label class="form-label small fw-semibold mb-1" for="searchInput">Tìm kiếm</label>
+            <label class="form-label fw-semibold mb-1" for="searchInput">Tìm kiếm</label>
             <input id="searchInput" type="search" class="form-control" placeholder="Nhập tên khóa tu, nội dung đăng ký...">
           </div>
           <div class="col-6 col-md-3">
-            <label class="form-label small fw-semibold mb-1" for="monthFilter">Lọc theo tháng</label>
+            <label class="form-label fw-semibold mb-1" for="monthFilter">Lọc theo tháng</label>
             <select id="monthFilter" class="form-select">
               <option value="">Tất cả các tháng</option>
             </select>
           </div>
           <div class="col-6 col-md-3">
-            <label class="form-label small fw-semibold mb-1" for="deptFilter">Lọc theo ban</label>
+            <label class="form-label fw-semibold mb-1" for="deptFilter">Lọc theo ban</label>
             <select id="deptFilter" class="form-select">
               <option value="">Tất cả các ban</option>
             </select>
           </div>
-          <div class="col-12 col-md-1 d-flex align-items-end">
+          <div class="col-12 col-md-1">
             <button id="resetFilterBtn" type="button" class="btn btn-outline-secondary w-100" title="Xóa bộ lọc">Reset</button>
           </div>
         </div>
@@ -110,35 +136,44 @@
     </div>
 
     <!-- Danh sách Link Đăng ký & Link Kết quả -->
-    <div class="d-flex align-items-center justify-content-between mb-2">
-      <div id="linksStatus" class="small text-muted">Đang tải danh sách...</div>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div id="linksStatus" class="fs-6 text-muted fw-medium">Đang tải danh sách...</div>
     </div>
     <div id="linksList" class="row g-3"></div>
   </div>
 
+  <!-- Footer -->
+  <footer>
+    <div class="container-lg pb-4">
+      <div id="visit" class="alert alert-info mb-0 text-center shadow-sm py-3" role="alert">
+        Cổng đăng ký tu học • Tra cứu lịch âm dương &amp; mở nhanh link đăng ký
+      </div>
+    </div>
+  </footer>
+
   <!-- Modal Đăng nhập -->
   <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
+      <div class="modal-content shadow border-0">
         <form id="loginForm">
-          <div class="modal-header">
-            <h5 class="modal-title" id="loginModalLabel">Đăng nhập</h5>
+          <div class="modal-header border-bottom-0 pb-0">
+            <h5 class="modal-title fs-5 fw-bold" id="loginModalLabel">Đăng nhập</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body py-3">
             <div id="loginError" class="alert alert-danger d-none py-2"></div>
             <div class="mb-3">
-              <label for="loginUsername" class="form-label">Tên đăng nhập</label>
+              <label for="loginUsername" class="form-label fw-medium">Tên đăng nhập</label>
               <input type="text" class="form-control" id="loginUsername" required autocomplete="username">
             </div>
             <div class="mb-3">
-              <label for="loginPassword" class="form-label">Mật khẩu</label>
+              <label for="loginPassword" class="form-label fw-medium">Mật khẩu</label>
               <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password">
             </div>
           </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-            <button type="submit" class="btn btn-primary" id="btnLoginSubmit">Đăng nhập</button>
+          <div class="modal-footer border-top-0 pt-0">
+            <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn btn-primary px-4 fw-semibold" id="btnLoginSubmit">Đăng nhập</button>
           </div>
         </form>
       </div>
@@ -151,6 +186,7 @@
     (function () {
       const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
       const SESSION_KEY = "tu_hoc_user_session";
+      const THEME_KEY = "tu_hoc_theme_mode";
 
       let allItems = [];
 
@@ -160,6 +196,7 @@
       const elReset = document.getElementById("resetFilterBtn");
       const elList = document.getElementById("linksList");
       const elStatus = document.getElementById("linksStatus");
+      const elThemeToggle = document.getElementById("btnThemeToggle");
 
       const elUserBadge = document.getElementById("userBadge");
       const elBtnOpenLogin = document.getElementById("btnOpenLogin");
@@ -169,6 +206,35 @@
       const elLoginUsername = document.getElementById("loginUsername");
       const elLoginPassword = document.getElementById("loginPassword");
       const elBtnLoginSubmit = document.getElementById("btnLoginSubmit");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-bs-theme", theme);
+        if (elThemeToggle) {
+          elThemeToggle.textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+        }
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (!savedTheme) {
+          savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+        }
+        applyTheme(savedTheme);
+      }
+
+      if (elThemeToggle) {
+        elThemeToggle.addEventListener("click", function () {
+          const currentTheme = document.documentElement.getAttribute("data-bs-theme") || "light";
+          const nextTheme = currentTheme === "dark" ? "light" : "dark";
+          applyTheme(nextTheme);
+        });
+      }
 
       function getCurrentUser() {
         try {
@@ -218,7 +284,7 @@
         const list = Array.isArray(cal.schedule) ? cal.schedule : [];
         tbody.innerHTML = list.length
           ? list.map(function (row) {
-              return "<tr><td>" + escapeHtml(row.solar) + "</td><td>" + escapeHtml(row.lunar) + "</td></tr>";
+              return "<tr><td class=\"fw-medium\">" + escapeHtml(row.solar) + "</td><td>" + escapeHtml(row.lunar) + "</td></tr>";
             }).join("")
           : '<tr><td colspan="2" class="text-center text-muted py-2">Không có dữ liệu lịch</td></tr>';
       }
@@ -262,23 +328,23 @@
 
         elList.innerHTML = filtered.map(function (item) {
           const formBtn = item.formUrl
-            ? '<a href="' + escapeHtml(item.formUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm flex-fill">Link đăng ký</a>'
-            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill" disabled>Chưa có link</button>';
+            ? '<a href="' + escapeHtml(item.formUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm flex-fill fw-medium py-2">Link đăng ký</a>'
+            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill py-2" disabled>Chưa có link</button>';
 
           const resultBtn = item.resultUrl
-            ? '<a href="' + escapeHtml(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm flex-fill">Link kết quả</a>'
-            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill" disabled>Chưa có KQ</button>';
+            ? '<a href="' + escapeHtml(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm flex-fill fw-medium py-2">Link kết quả</a>'
+            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill py-2" disabled>Chưa có KQ</button>';
 
           return (
             '<div class="col-12 col-md-6 col-lg-4">' +
-              '<div class="card h-100 shadow-sm border-0 link-card">' +
-                '<div class="card-body d-flex flex-column">' +
+              '<div class="card h-100 shadow-sm link-card bg-white">' +
+                '<div class="card-body d-flex flex-column p-4">' +
                   '<div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">' +
-                    '<span class="badge bg-info text-dark">' + escapeHtml(item.month || "Khác") + '</span>' +
-                    '<span class="badge bg-secondary">' + escapeHtml(item.department || "Khác") + '</span>' +
+                    '<span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6">' + escapeHtml(item.month || "Khác") + '</span>' +
+                    '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-6">' + escapeHtml(item.department || "Khác") + '</span>' +
                   '</div>' +
-                  '<h6 class="card-title fw-bold mb-3">' + escapeHtml(item.title) + '</h6>' +
-                  '<div class="mt-auto d-flex gap-2">' +
+                  '<h6 class="card-title fs-5 fw-bold mb-3 text-dark lh-base">' + escapeHtml(item.title) + '</h6>' +
+                  '<div class="mt-auto d-flex gap-2 pt-2">' +
                     formBtn + resultBtn +
                   '</div>' +
                 '</div>' +
@@ -365,6 +431,7 @@
         renderUserUI();
       });
 
+      initTheme();
       renderUserUI();
       initRegisterScreen();
     })();
