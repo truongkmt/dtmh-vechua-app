@@ -11,10 +11,34 @@
       --bg: #f8f5f0;
       --card-bg: #ffffff;
       --text: #2c2c2c;
+      --muted-text: #5c4b3c;
       --border: #e2dcd5;
+      --input-bg: #ffffff;
+      --input-border: #cccccc;
+      --badge-bg: #efe6dd;
+      --badge-text: #6f451e;
+      --month-badge-bg: #e8f5e9;
+      --month-badge-text: #2e7d32;
     }
+
+    body.dark-mode {
+      --primary: #5e3b1c;
+      --primary-dark: #4a2e15;
+      --bg: #161412;
+      --card-bg: #221f1c;
+      --text: #f0ebe5;
+      --muted-text: #c9bfb3;
+      --border: #3a342e;
+      --input-bg: #2c2824;
+      --input-border: #4a423b;
+      --badge-bg: #3b2d20;
+      --badge-text: #f3d2b0;
+      --month-badge-bg: #1e3522;
+      --month-badge-text: #9be7a4;
+    }
+
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; background-color: var(--bg); color: var(--text); line-height: 1.5; }
+    body { margin: 0; background-color: var(--bg); color: var(--text); line-height: 1.5; transition: background-color 0.2s, color 0.2s; }
 
     /* Header */
     header {
@@ -23,6 +47,7 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .header-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     header h1 { margin: 0; font-size: 1.25rem; }
 
     /* Badge Lịch Âm / Dương */
@@ -42,11 +67,12 @@
       font-weight: 600;
     }
 
-    .user-info { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
-    .btn-logout {
-      background: rgba(255,255,255,0.2); border: 1px solid #fff; color: #fff;
-      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+    .user-info { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+    .btn-header {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.85); color: #fff;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
     }
+    .btn-header:hover { background: rgba(255,255,255,0.3); }
 
     /* Login Box */
     #login-section {
@@ -54,18 +80,19 @@
       padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
       border: 1px solid var(--border);
     }
-    #login-section h2 { margin-top: 0; color: var(--primary); text-align: center; }
+    #login-section h2 { margin-top: 0; color: var(--badge-text); text-align: center; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
     .form-group input {
-      width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+      width: 100%; padding: 12px; border: 1px solid var(--input-border); border-radius: 8px;
+      font-size: 1rem; background: var(--input-bg); color: var(--text);
     }
     .btn-primary {
       width: 100%; padding: 12px; background: var(--primary); color: #fff;
       border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
     }
     .btn-primary:hover { background: var(--primary-dark); }
-    #login-error { color: #d93025; font-size: 0.9rem; margin-top: 10px; text-align: center; }
+    #login-error { color: #e53935; font-size: 0.9rem; margin-top: 10px; text-align: center; }
 
     /* Main Content */
     #main-section { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: none; }
@@ -77,23 +104,22 @@
       border: 1px solid var(--border);
     }
     .toolbar input, .toolbar select {
-      padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; flex: 1; min-width: 220px;
+      padding: 12px; border: 1px solid var(--input-border); border-radius: 8px;
+      font-size: 1rem; flex: 1; min-width: 220px; background: var(--input-bg); color: var(--text);
     }
     .btn-reset {
       padding: 12px 16px;
-      background: #efe6dd;
-      color: var(--primary-dark);
+      background: var(--badge-bg);
+      color: var(--badge-text);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s;
+      transition: opacity 0.15s;
     }
-    .btn-reset:hover {
-      background: #e2d5c7;
-    }
+    .btn-reset:hover { opacity: 0.85; }
 
     /* Grid Cards */
     .grid {
@@ -104,12 +130,15 @@
       padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
       box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .badge {
-      display: inline-block; background: #efe6dd; color: var(--primary-dark);
+      display: inline-block; background: var(--badge-bg); color: var(--badge-text);
       padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;
     }
-    .card-title { font-size: 1.1rem; font-weight: 700; margin: 4px 0 16px; color: #1a1a1a; }
+    .badge-month {
+      background: var(--month-badge-bg); color: var(--month-badge-text); margin-left: 6px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 700; margin: 4px 0 16px; color: var(--text); }
     .card-actions { display: flex; gap: 10px; margin-top: auto; }
     .btn-link {
       flex: 1; text-align: center; padding: 10px 12px; border-radius: 8px;
@@ -119,12 +148,12 @@
     .btn-result { background: #2e7d32; color: #fff; }
     .btn-link:hover { opacity: 0.9; }
 
-    .loader { text-align: center; padding: 40px; font-size: 1.1rem; color: var(--primary); }
+    .loader { text-align: center; padding: 40px; font-size: 1.1rem; color: var(--badge-text); }
 
     .result-count {
       margin: 0 0 14px;
       font-size: 0.92rem;
-      color: #5c4b3c;
+      color: var(--muted-text);
       font-weight: 600;
     }
   </style>
@@ -133,16 +162,19 @@
 
 <header>
   <div class="header-left">
-    <h1>&#x1FAB7; Cổng Đăng Ký &amp; Tra Cứu Nội Bộ</h1>
-    <div class="calendar-badge" id="calendar-display" style="display: none;">
+    <h1>🪷 Cổng Đăng Ký &amp; Tra Cứu Nội Bộ</h1>
+    <div class="calendar-badge" id="calendar-display" style="display: flex;">
       <span id="solar-text"></span>
-      <span>•</span>
+      <span id="cal-sep" style="display: none;">•</span>
       <span class="lunar" id="lunar-text"></span>
     </div>
   </div>
-  <div class="user-info" id="user-header" style="display: none;">
-    <span id="welcome-text"></span>
-    <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+  <div class="header-right">
+    <button type="button" class="btn-header" id="btn-theme" onclick="toggleTheme()">🌙 Tối</button>
+    <div class="user-info" id="user-header" style="display: none;">
+      <span id="welcome-text"></span>
+      <button type="button" class="btn-header" onclick="logout()">Đăng xuất</button>
+    </div>
   </div>
 </header>
 
@@ -151,13 +183,13 @@
   <h2>Đăng Nhập Hệ Thống</h2>
   <div class="form-group">
     <label for="username">Tên đăng nhập</label>
-    <input type="text" id="username" placeholder="Ví dụ: MHLN hoặc tt.huong86">
+    <input type="text" id="username" placeholder="Ví dụ: MHLN hoặc tt.huong86" onkeydown="if(event.key==='Enter') handleLogin()">
   </div>
   <div class="form-group">
     <label for="password">Mật khẩu</label>
-    <input type="password" id="password" placeholder="Nhập mật khẩu...">
+    <input type="password" id="password" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') handleLogin()">
   </div>
-  <button class="btn-primary" id="btn-login" onclick="handleLogin()">Đăng Nhập</button>
+  <button type="button" class="btn-primary" id="btn-login" onclick="handleLogin()">Đăng Nhập</button>
   <div id="login-error"></div>
 </div>
 
@@ -166,7 +198,7 @@
   <div class="toolbar">
     <input type="text"
       id="search-input"
-      placeholder="&#x1F50D; Tìm tên nội dung đăng ký (ví dụ: cầu siêu, tu học, cúng dường...)"
+      placeholder="🔍 Tìm tên nội dung đăng ký (ví dụ: cầu siêu, tu học, cúng dường...)"
       oninput="filterCards()">
     <select id="dept-filter" onchange="filterCards()">
       <option value="ALL">Tất cả Bộ phận hỗ trợ</option>
@@ -184,10 +216,32 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
-
+  const THEME_KEY = "mhln_theme";
   let allItems = [];
 
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark-mode", isDark);
+    const btn = document.getElementById("btn-theme");
+    if (btn) btn.textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
+    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+  }
+
+  function toggleTheme() {
+    const isDark = document.body.classList.contains("dark-mode");
+    applyTheme(isDark ? "light" : "dark");
+  }
+
   window.onload = () => {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+
     const now = new Date();
     const d = String(now.getDate()).padStart(2, "0");
     const m = String(now.getMonth() + 1).padStart(2, "0");
@@ -225,6 +279,7 @@
     try {
       const res = await fetch(API_URL, {
         method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: "login", username, password })
       });
       const data = await res.json();
@@ -233,7 +288,7 @@
         localStorage.setItem("mhln_user", JSON.stringify(data.user));
         showMainApp(data.user);
       } else {
-        errorEl.textContent = data.message;
+        errorEl.textContent = data.message || "Sai tên đăng nhập hoặc mật khẩu!";
       }
     } catch (err) {
       errorEl.textContent = "Lỗi kết nối máy chủ. Vui lòng thử lại!";
@@ -264,7 +319,7 @@
       const res = await fetch(`${API_URL}?action=getLinks`);
       const payload = await res.json();
 
-      if (payload &amp;&amp; payload.status === "success") {
+      if (payload && payload.status === "success") {
         allItems = Array.isArray(payload.data) ? payload.data : [];
         try {
           renderCalendar(payload.calendar);
@@ -275,7 +330,7 @@
         populateMonths(allItems);
         filterCards();
       } else {
-        loadingEl.textContent = (payload &amp;&amp; payload.message) || "Không thể tải dữ liệu.";
+        loadingEl.textContent = (payload && payload.message) || "Không thể tải dữ liệu.";
         return;
       }
     } catch (err) {
@@ -292,12 +347,14 @@
     const calBox = document.getElementById("calendar-display");
     const solarEl = document.getElementById("solar-text");
     const lunarEl = document.getElementById("lunar-text");
+    const sepEl = document.getElementById("cal-sep");
 
     if (cal.todaySolar) {
       solarEl.textContent = `📅 Dương lịch: ${cal.todaySolar}`;
     }
     if (cal.todayLunar) {
       lunarEl.textContent = `🌙 Âm lịch: ${cal.todayLunar}`;
+      sepEl.style.display = "inline";
       calBox.style.display = "flex";
     }
   }
@@ -325,10 +382,10 @@
       if (b === "Khác") return -1;
       const numA = parseInt(a.replace(/\D/g, ""), 10);
       const numB = parseInt(b.replace(/\D/g, ""), 10);
-      if (!isNaN(numA) &amp;&amp; !isNaN(numB) &amp;&amp; numA !== numB) return numA - numB;
+      if (!isNaN(numA) && !isNaN(numB) && numA !== numB) return numA - numB;
       return a.localeCompare(b, "vi");
     });
-    
+
     months.forEach(m => {
       const opt = document.createElement("option");
       opt.value = m;
@@ -358,7 +415,7 @@
         String(item.department || "").toLowerCase().includes(keyword);
       const matchDept = selectedDept === "ALL" || (item.department || "Khác") === selectedDept;
       const matchMonth = selectedMonth === "ALL" || (String(item.month ?? "").trim() || "Khác") === selectedMonth;
-      return matchText &amp;&amp; matchDept &amp;&amp; matchMonth;
+      return matchText && matchDept && matchMonth;
     });
 
     renderCards(filtered, allItems.length);
@@ -383,7 +440,6 @@
     const container = document.getElementById("cards-container");
     container.innerHTML = "";
     updateResultCount(items.length, total);
-
     if (items.length === 0) {
       container.innerHTML = "<p>Không tìm thấy nội dung đăng ký phù hợp.</p>";
       return;
@@ -395,17 +451,17 @@
 
       let actionsHtml = "";
       if (item.formUrl) {
-        actionsHtml += `<a href="${item.formUrl}" target="_blank" class="btn-link btn-form">📝 Đăng ký</a>`;
+        actionsHtml += `<a href="${item.formUrl}" target="_blank" rel="noopener" class="btn-link btn-form">📝 Đăng ký</a>`;
       }
-      if (item.resultUrl &amp;&amp; item.resultUrl !== item.formUrl) {
-        actionsHtml += `<a href="${item.resultUrl}" target="_blank" class="btn-link btn-result">📊 Xem kết quả</a>`;
+      if (item.resultUrl && item.resultUrl !== item.formUrl) {
+        actionsHtml += `<a href="${item.resultUrl}" target="_blank" rel="noopener" class="btn-link btn-result">📊 Xem kết quả</a>`;
       }
 
       const monthText = String(item.month ?? "").trim();
       card.innerHTML = `
         <div>
           <span class="badge">${item.department || "Khác"}</span>
-          ${monthText &amp;&amp; monthText !== "Khác" ? `<span class="badge" style="background:#e8f5e9;color:#2e7d32;margin-left:6px;">${monthText}</span>` : ""}
+          ${monthText && monthText !== "Khác" ? `<span class="badge badge-month">${monthText}</span>` : ""}
           <div class="card-title">${item.title}</div>
         </div>
         <div class="card-actions">${actionsHtml}</div>
