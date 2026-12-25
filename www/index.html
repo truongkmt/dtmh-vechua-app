@@ -1,440 +1,431 @@
 <!DOCTYPE html>
-<html lang="vi" data-bs-theme="light">
+<html lang="vi">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng ký tu học</title>
-  <!-- Google Fonts: Roboto -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Cổng Thông Tin Đăng Ký &amp; Tra Cứu - Đạo Tràng</title>
   <style>
-    body {
-      background-color: #f4f6f9;
-      font-family: "Roboto", system-ui, -apple-system, sans-serif;
-      font-size: 16px;
-      color: #212529;
+    :root {
+      --primary: #8b5a2b;
+      --primary-dark: #6f451e;
+      --bg: #f8f5f0;
+      --card-bg: #ffffff;
+      --text: #2c2c2c;
+      --border: #e2dcd5;
     }
-    .app-header {
-      background: linear-gradient(135deg, #0d6efd, #0a58ca);
-      color: #fff;
-      border-radius: 1rem;
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background-color: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: var(--primary); color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 1.25rem; }
+
+    /* Badge Lịch Âm / Dương */
+    .calendar-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .calendar-badge span.lunar {
+      color: #ffe082;
+      font-weight: 600;
+    }
+
+    .user-info { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; }
+    .btn-logout {
+      background: rgba(255,255,255,0.2); border: 1px solid #fff; color: #fff;
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* Login Box */
+    #login-section {
+      max-width: 400px; margin: 60px auto; background: var(--card-bg);
+      padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+    #login-section h2 { margin-top: 0; color: var(--primary); text-align: center; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
+    .form-group input {
+      width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem;
+    }
+    .btn-primary {
+      width: 100%; padding: 12px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    #login-error { color: #d93025; font-size: 0.9rem; margin-top: 10px; text-align: center; }
+
+    /* Main Content */
+    #main-section { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: none; }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
+      background: var(--card-bg); padding: 16px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .toolbar input, .toolbar select {
+      padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; flex: 1; min-width: 220px;
+    }
+    .btn-reset {
+      padding: 12px 16px;
+      background: #efe6dd;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-reset:hover {
+      background: #e2d5c7;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
     }
     .card {
-      border-radius: 0.85rem;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s;
     }
-    .form-control, .form-select, .btn {
-      font-size: 1rem;
+    .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .badge {
+      display: inline-block; background: #efe6dd; color: var(--primary-dark);
+      padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;
     }
-    .link-card {
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    .card-title { font-size: 1.1rem; font-weight: 700; margin: 4px 0 16px; color: #1a1a1a; }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; }
+    .btn-link {
+      flex: 1; text-align: center; padding: 10px 12px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s;
     }
-    .link-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+    .btn-form { background: var(--primary); color: #fff; }
+    .btn-result { background: #2e7d32; color: #fff; }
+    .btn-link:hover { opacity: 0.9; }
+
+    .loader { text-align: center; padding: 40px; font-size: 1.1rem; color: var(--primary); }
+
+    .result-count {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: #5c4b3c;
+      font-weight: 600;
     }
-    .table-sticky thead th {
-      position: sticky;
-      top: 0;
-      background-color: #f8f9fa;
-      z-index: 1;
-    }
-    [data-bs-theme="dark"] body { background-color: #12161c; color: #e9ecef; }
-    [data-bs-theme="dark"] .app-header { background: linear-gradient(135deg, #1b4d9c, #0f2f64); }
-    [data-bs-theme="dark"] .card, [data-bs-theme="dark"] .link-card { background-color: #1c222b !important; border-color: rgba(255, 255, 255, 0.12) !important; color: #e9ecef; }
-    [data-bs-theme="dark"] .card-title { color: #f8f9fa !important; }
-    [data-bs-theme="dark"] .table-sticky thead th { background-color: #252c37; color: #f8f9fa; }
-    [data-bs-theme="dark"] #lunarScheduleBox { background-color: #1c222b !important; }
-    [data-bs-theme="dark"] #topNotice { background-color: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.1) !important; }
-    [data-bs-theme="dark"] #topNotice .text-dark { color: #e2e8f0 !important; }
-    [data-bs-theme="dark"] .bg-white { background-color: #1c222b !important; }
-    [data-bs-theme="dark"] .badge.bg-light.text-dark, [data-bs-theme="dark"] .badge.bg-light.text-primary { background-color: #2a3342 !important; color: #f8f9fa !important; }
   </style>
 </head>
 <body>
-  <div class="container-lg py-3 py-md-4" id="registerSelectScreen">
-    <!-- Header -->
-    <div class="app-header p-4 mb-3 shadow d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <div>
-        <h1 class="fs-3 fw-bold mb-1">Đăng ký tu học</h1>
-        <p class="mb-0 fs-6 opacity-75">Tra cứu lịch âm dương, tìm kiếm và mở nhanh link đăng ký &amp; kết quả</p>
-      </div>
-      <div class="d-flex align-items-center flex-wrap gap-2 text-md-end">
-        <span class="badge bg-light text-primary px-3 py-2 fs-6 shadow-sm">Hôm nay: <span id="headerToday">--/--/----</span></span>
-        <span id="userBadge" class="badge bg-light text-dark px-3 py-2 fs-6 shadow-sm d-none"></span>
-        <button id="btnThemeToggle" type="button" class="btn btn-outline-light px-3 shadow-sm" title="Chuyển giao diện sáng/tối">🌙 Tối</button>
-        <button id="btnOpenLogin" class="btn btn-light text-primary fw-semibold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</button>
-        <button id="btnLogout" class="btn btn-outline-light d-none px-3">Đăng xuất</button>
-      </div>
-    </div>
 
-    <!-- Banner Thông báo nổi bật -->
-    <div id="topNotice" class="alert alert-primary border-0 shadow-sm d-flex align-items-center mb-3 py-3 px-3" role="alert">
-      <div class="small text-dark"><strong>Lưu ý:</strong> Vui lòng kiểm tra kỹ ngày âm - dương tương ứng và mở đúng link đăng ký/kết quả theo từng tháng và từng ban.</div>
-    </div>
-
-    <!-- Thanh Lịch Âm - Dương -->
-    <div class="card border-0 shadow-sm mb-3 bg-white">
-      <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="fs-6">
-          <span class="badge bg-primary me-2 px-2 py-1">Dương lịch</span>
-          <strong id="solarToday" class="fs-6">--/--/----</strong>
-          <span class="text-muted mx-3">|</span>
-          <span class="badge bg-success me-2 px-2 py-1">Âm lịch</span>
-          <span class="text-success fw-semibold fs-6" id="lunarToday">Đang tải lịch âm...</span>
-        </div>
-        <button class="btn btn-sm btn-outline-secondary px-3 py-1" type="button" data-bs-toggle="collapse" data-bs-target="#lunarScheduleBox" aria-expanded="false" aria-controls="lunarScheduleBox">
-          Xem bảng lịch âm dương
-        </button>
-      </div>
-      <div class="collapse border-top px-4 py-3 bg-white" id="lunarScheduleBox">
-        <div class="table-responsive table-sticky" style="max-height: 260px;">
-          <table class="table table-bordered table-striped mb-0 align-middle">
-            <thead class="table-light">
-              <tr>
-                <th style="width: 45%;">Dương lịch</th>
-                <th>Âm lịch</th>
-              </tr>
-            </thead>
-            <tbody id="lunarScheduleBody">
-              <tr><td colspan="2" class="text-center text-muted py-2">Đang tải dữ liệu...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bộ lọc: Tìm kiếm + Lọc theo tháng + Lọc theo ban -->
-    <div class="card border-0 shadow-sm mb-4">
-      <div class="card-body p-4">
-        <div class="row g-3 align-items-end">
-          <div class="col-12 col-md-5">
-            <label class="form-label fw-semibold mb-1" for="searchInput">Tìm kiếm</label>
-            <input id="searchInput" type="search" class="form-control" placeholder="Nhập tên khóa tu, nội dung đăng ký...">
-          </div>
-          <div class="col-6 col-md-3">
-            <label class="form-label fw-semibold mb-1" for="monthFilter">Lọc theo tháng</label>
-            <select id="monthFilter" class="form-select">
-              <option value="">Tất cả các tháng</option>
-            </select>
-          </div>
-          <div class="col-6 col-md-3">
-            <label class="form-label fw-semibold mb-1" for="deptFilter">Lọc theo ban</label>
-            <select id="deptFilter" class="form-select">
-              <option value="">Tất cả các ban</option>
-            </select>
-          </div>
-          <div class="col-12 col-md-1">
-            <button id="resetFilterBtn" type="button" class="btn btn-outline-secondary w-100" title="Xóa bộ lọc">Reset</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Danh sách Link Đăng ký & Link Kết quả -->
-    <div class="d-flex align-items-center justify-content-between mb-3">
-      <div id="linksStatus" class="fs-6 text-muted fw-medium">Đang tải danh sách...</div>
-    </div>
-    <div id="linksList" class="row g-3"></div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container-lg pb-4">
-      <div id="visit" class="alert alert-info mb-0 text-center shadow-sm py-3" role="alert">
-        Cổng đăng ký tu học • Tra cứu lịch âm dương &amp; mở nhanh link đăng ký
-      </div>
-    </div>
-  </footer>
-
-  <!-- Modal Đăng nhập -->
-  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow border-0">
-        <form id="loginForm">
-          <div class="modal-header border-bottom-0 pb-0">
-            <h5 class="modal-title fs-5 fw-bold" id="loginModalLabel">Đăng nhập</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body py-3">
-            <div id="loginError" class="alert alert-danger d-none py-2"></div>
-            <div class="mb-3">
-              <label for="loginUsername" class="form-label fw-medium">Tên đăng nhập</label>
-              <input type="text" class="form-control" id="loginUsername" required autocomplete="username">
-            </div>
-            <div class="mb-3">
-              <label for="loginPassword" class="form-label fw-medium">Mật khẩu</label>
-              <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password">
-            </div>
-          </div>
-          <div class="modal-footer border-top-0 pt-0">
-            <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Đóng</button>
-            <button type="submit" class="btn btn-primary px-4 fw-semibold" id="btnLoginSubmit">Đăng nhập</button>
-          </div>
-        </form>
-      </div>
+<header>
+  <div class="header-left">
+    <h1>&#x1FAB7; Cổng Đăng Ký &amp; Tra Cứu Nội Bộ</h1>
+    <div class="calendar-badge" id="calendar-display" style="display: none;">
+      <span id="solar-text"></span>
+      <span>•</span>
+      <span class="lunar" id="lunar-text"></span>
     </div>
   </div>
+  <div class="user-info" id="user-header" style="display: none;">
+    <span id="welcome-text"></span>
+    <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+  </div>
+</header>
 
-  <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    (function () {
-      const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
-      const SESSION_KEY = "tu_hoc_user_session";
-      const THEME_KEY = "tu_hoc_theme_mode";
+<!-- MÀN HÌNH ĐĂNG NHẬP -->
+<div id="login-section">
+  <h2>Đăng Nhập Hệ Thống</h2>
+  <div class="form-group">
+    <label for="username">Tên đăng nhập</label>
+    <input type="text" id="username" placeholder="Ví dụ: MHLN hoặc tt.huong86">
+  </div>
+  <div class="form-group">
+    <label for="password">Mật khẩu</label>
+    <input type="password" id="password" placeholder="Nhập mật khẩu...">
+  </div>
+  <button class="btn-primary" id="btn-login" onclick="handleLogin()">Đăng Nhập</button>
+  <div id="login-error"></div>
+</div>
 
-      let allItems = [];
+<!-- MÀN HÌNH CHÍNH -->
+<div id="main-section">
+  <div class="toolbar">
+    <input type="text"
+      id="search-input"
+      placeholder="&#x1F50D; Tìm tên nội dung đăng ký (ví dụ: cầu siêu, tu học, cúng dường...)"
+      oninput="filterCards()">
+    <select id="dept-filter" onchange="filterCards()">
+      <option value="ALL">Tất cả Bộ phận hỗ trợ</option>
+    </select>
+    <select id="month-filter" onchange="filterCards()">
+      <option value="ALL">Tất cả các Tháng</option>
+    </select>
+    <button type="button" class="btn-reset" onclick="resetFilters()">✕ Xóa bộ lọc</button>
+  </div>
 
-      const elSearch = document.getElementById("searchInput");
-      const elMonth = document.getElementById("monthFilter");
-      const elDept = document.getElementById("deptFilter");
-      const elReset = document.getElementById("resetFilterBtn");
-      const elList = document.getElementById("linksList");
-      const elStatus = document.getElementById("linksStatus");
-      const elThemeToggle = document.getElementById("btnThemeToggle");
+  <div id="loading" class="loader">Đang tải danh sách biểu mẫu...</div>
+  <div id="result-count" class="result-count"></div>
+  <div class="grid" id="cards-container"></div>
+</div>
 
-      const elUserBadge = document.getElementById("userBadge");
-      const elBtnOpenLogin = document.getElementById("btnOpenLogin");
-      const elBtnLogout = document.getElementById("btnLogout");
-      const elLoginForm = document.getElementById("loginForm");
-      const elLoginError = document.getElementById("loginError");
-      const elLoginUsername = document.getElementById("loginUsername");
-      const elLoginPassword = document.getElementById("loginPassword");
-      const elBtnLoginSubmit = document.getElementById("btnLoginSubmit");
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
 
-      function applyTheme(theme) {
-        document.documentElement.setAttribute("data-bs-theme", theme);
-        if (elThemeToggle) {
-          elThemeToggle.textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
-        }
-        try {
-          localStorage.setItem(THEME_KEY, theme);
-        } catch (e) {}
+  let allItems = [];
+
+  window.onload = () => {
+    const now = new Date();
+    const d = String(now.getDate()).padStart(2, "0");
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const y = now.getFullYear();
+    const solarEl = document.getElementById("solar-text");
+    if (solarEl) {
+      solarEl.textContent = `📅 Dương lịch: ${d}/${m}/${y}`;
+    }
+
+    const savedUser = localStorage.getItem("mhln_user");
+    if (savedUser) {
+      try {
+        showMainApp(JSON.parse(savedUser));
+      } catch (e) {
+        localStorage.removeItem("mhln_user");
       }
+    }
+  };
 
-      function initTheme() {
-        let savedTheme = null;
-        try {
-          savedTheme = localStorage.getItem(THEME_KEY);
-        } catch (e) {}
-        if (!savedTheme) {
-          savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-        }
-        applyTheme(savedTheme);
-      }
+  async function handleLogin() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorEl = document.getElementById("login-error");
+    const btn = document.getElementById("btn-login");
 
-      if (elThemeToggle) {
-        elThemeToggle.addEventListener("click", function () {
-          const currentTheme = document.documentElement.getAttribute("data-bs-theme") || "light";
-          const nextTheme = currentTheme === "dark" ? "light" : "dark";
-          applyTheme(nextTheme);
-        });
-      }
+    if (!username || !password) {
+      errorEl.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+      return;
+    }
 
-      function getCurrentUser() {
-        try {
-          const data = localStorage.getItem(SESSION_KEY);
-          return data ? JSON.parse(data) : null;
-        } catch (e) {
-          return null;
-        }
-      }
+    btn.disabled = true;
+    btn.textContent = "Đang kiểm tra...";
+    errorEl.textContent = "";
 
-      function renderUserUI() {
-        const user = getCurrentUser();
-        if (user) {
-          const roleText = user.role ? " (" + escapeHtml(user.role) + ")" : "";
-          elUserBadge.textContent = "Xin chào, " + (user.name || user.username || "Thành viên") + roleText;
-          elUserBadge.classList.remove("d-none");
-          elBtnLogout.classList.remove("d-none");
-          elBtnOpenLogin.classList.add("d-none");
-        } else {
-          elUserBadge.textContent = "";
-          elUserBadge.classList.add("d-none");
-          elBtnLogout.classList.add("d-none");
-          elBtnOpenLogin.classList.remove("d-none");
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || "").replace(/[&<>"']/g, function (m) {
-          return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-          }[m];
-        });
-      }
-
-      function renderCalendar(cal) {
-        if (!cal) return;
-        const solarToday = cal.todaySolar || "--/--/----";
-        document.getElementById("solarToday").textContent = solarToday;
-        document.getElementById("headerToday").textContent = solarToday;
-        document.getElementById("lunarToday").textContent = cal.todayLunar || "Chưa có dữ liệu âm lịch";
-
-        const tbody = document.getElementById("lunarScheduleBody");
-        const list = Array.isArray(cal.schedule) ? cal.schedule : [];
-        tbody.innerHTML = list.length
-          ? list.map(function (row) {
-              return "<tr><td class=\"fw-medium\">" + escapeHtml(row.solar) + "</td><td>" + escapeHtml(row.lunar) + "</td></tr>";
-            }).join("")
-          : '<tr><td colspan="2" class="text-center text-muted py-2">Không có dữ liệu lịch</td></tr>';
-      }
-
-      function populateFilters(items) {
-        const months = Array.from(new Set(items.map(function (i) { return i.month; }).filter(Boolean)));
-        const depts = Array.from(new Set(items.map(function (i) { return i.department; }).filter(Boolean)));
-
-        elMonth.innerHTML = '<option value="">Tất cả các tháng</option>' +
-          months.map(function (m) {
-            return '<option value="' + escapeHtml(m) + '">' + escapeHtml(m) + '</option>';
-          }).join("");
-
-        elDept.innerHTML = '<option value="">Tất cả các ban</option>' +
-          depts.map(function (d) {
-            return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>';
-          }).join("");
-      }
-
-      function renderItems() {
-        const q = elSearch.value.trim().toLowerCase();
-        const m = elMonth.value;
-        const d = elDept.value;
-
-        const filtered = allItems.filter(function (item) {
-          const matchMonth = !m || item.month === m;
-          const matchDept = !d || item.department === d;
-          const matchText = !q ||
-            String(item.title || "").toLowerCase().includes(q) ||
-            String(item.department || "").toLowerCase().includes(q) ||
-            String(item.month || "").toLowerCase().includes(q);
-          return matchMonth && matchDept && matchText;
-        });
-
-        elStatus.textContent = "Hiển thị " + filtered.length + " / " + allItems.length + " mục";
-
-        if (!filtered.length) {
-          elList.innerHTML = '<div class="col-12"><div class="alert alert-warning mb-0">Không tìm thấy mục phù hợp.</div></div>';
-          return;
-        }
-
-        elList.innerHTML = filtered.map(function (item) {
-          const formBtn = item.formUrl
-            ? '<a href="' + escapeHtml(item.formUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm flex-fill fw-medium py-2">Link đăng ký</a>'
-            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill py-2" disabled>Chưa có link</button>';
-
-          const resultBtn = item.resultUrl
-            ? '<a href="' + escapeHtml(item.resultUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm flex-fill fw-medium py-2">Link kết quả</a>'
-            : '<button type="button" class="btn btn-outline-secondary btn-sm flex-fill py-2" disabled>Chưa có KQ</button>';
-
-          return (
-            '<div class="col-12 col-md-6 col-lg-4">' +
-              '<div class="card h-100 shadow-sm link-card bg-white">' +
-                '<div class="card-body d-flex flex-column p-4">' +
-                  '<div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">' +
-                    '<span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6">' + escapeHtml(item.month || "Khác") + '</span>' +
-                    '<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fs-6">' + escapeHtml(item.department || "Khác") + '</span>' +
-                  '</div>' +
-                  '<h6 class="card-title fs-5 fw-bold mb-3 text-dark lh-base">' + escapeHtml(item.title) + '</h6>' +
-                  '<div class="mt-auto d-flex gap-2 pt-2">' +
-                    formBtn + resultBtn +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join("");
-      }
-
-      async function initRegisterScreen() {
-        if (!API_URL) {
-          elStatus.textContent = "Chưa cấu hình API_URL.";
-          elList.innerHTML = '<div class="col-12"><div class="alert alert-info mb-0">Vui lòng cấu hình URL Web App Google Apps Script của bạn.</div></div>';
-          return;
-        }
-
-        try {
-          const res = await fetch(API_URL + "?action=getLinks");
-          const json = await res.json();
-          if (json.status !== "success") {
-            throw new Error(json.message || "Lỗi tải dữ liệu");
-          }
-
-          renderCalendar(json.calendar);
-          allItems = Array.isArray(json.data) ? json.data : [];
-          populateFilters(allItems);
-          renderItems();
-        } catch (err) {
-          elStatus.textContent = "Không tải được dữ liệu.";
-          elList.innerHTML = '<div class="col-12"><div class="alert alert-danger mb-0">' + escapeHtml(err.message) + '</div></div>';
-        }
-      }
-
-      elSearch.addEventListener("input", renderItems);
-      elMonth.addEventListener("change", renderItems);
-      elDept.addEventListener("change", renderItems);
-      elReset.addEventListener("click", function () {
-        elSearch.value = "";
-        elMonth.value = "";
-        elDept.value = "";
-        renderItems();
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "login", username, password })
       });
+      const data = await res.json();
 
-      elLoginForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        elLoginError.classList.add("d-none");
-        elLoginError.textContent = "";
-        elBtnLoginSubmit.disabled = true;
-        const originalBtnText = elBtnLoginSubmit.textContent;
-        elBtnLoginSubmit.textContent = "Đang kiểm tra...";
+      if (data.status === "success") {
+        localStorage.setItem("mhln_user", JSON.stringify(data.user));
+        showMainApp(data.user);
+      } else {
+        errorEl.textContent = data.message;
+      }
+    } catch (err) {
+      errorEl.textContent = "Lỗi kết nối máy chủ. Vui lòng thử lại!";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Đăng Nhập";
+    }
+  }
 
-        const username = elLoginUsername.value.trim();
-        const password = elLoginPassword.value;
+  function showMainApp(user) {
+    document.getElementById("login-section").style.display = "none";
+    document.getElementById("main-section").style.display = "block";
+    document.getElementById("user-header").style.display = "flex";
+    document.getElementById("welcome-text").textContent = `Xin chào, ${user.fullname}`;
+    fetchLinks();
+  }
 
+  function logout() {
+    localStorage.removeItem("mhln_user");
+    location.reload();
+  }
+
+  async function fetchLinks() {
+    const loadingEl = document.getElementById("loading");
+    loadingEl.style.display = "block";
+
+    try {
+      const res = await fetch(`${API_URL}?action=getLinks`);
+      const payload = await res.json();
+
+      if (payload &amp;&amp; payload.status === "success") {
+        allItems = Array.isArray(payload.data) ? payload.data : [];
         try {
-          const res = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "login", username: username, password: password })
-          });
-          const json = await res.json();
-          if (json.status === "success") {
-            localStorage.setItem(SESSION_KEY, JSON.stringify(json.user));
-            renderUserUI();
-            const modalEl = document.getElementById("loginModal");
-            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
-            modalInstance.hide();
-            elLoginForm.reset();
-          } else {
-            elLoginError.textContent = json.message || "Sai tên đăng nhập hoặc mật khẩu!";
-            elLoginError.classList.remove("d-none");
-          }
-        } catch (err) {
-          elLoginError.textContent = err.message || "Không thể kết nối đến máy chủ!";
-          elLoginError.classList.remove("d-none");
-        } finally {
-          elBtnLoginSubmit.disabled = false;
-          elBtnLoginSubmit.textContent = originalBtnText;
+          renderCalendar(payload.calendar);
+        } catch (calErr) {
+          console.warn("Calendar render warning:", calErr);
         }
-      });
+        populateDepartments(allItems);
+        populateMonths(allItems);
+        filterCards();
+      } else {
+        loadingEl.textContent = (payload &amp;&amp; payload.message) || "Không thể tải dữ liệu.";
+        return;
+      }
+    } catch (err) {
+      console.error("fetchLinks error:", err);
+      loadingEl.textContent = "Không thể tải dữ liệu. Vui lòng tải lại trang.";
+      return;
+    }
 
-      elBtnLogout.addEventListener("click", function () {
-        localStorage.removeItem(SESSION_KEY);
-        renderUserUI();
-      });
+    loadingEl.style.display = "none";
+  }
 
-      initTheme();
-      renderUserUI();
-      initRegisterScreen();
-    })();
-  </script>
+  function renderCalendar(cal) {
+    if (!cal) return;
+    const calBox = document.getElementById("calendar-display");
+    const solarEl = document.getElementById("solar-text");
+    const lunarEl = document.getElementById("lunar-text");
+
+    if (cal.todaySolar) {
+      solarEl.textContent = `📅 Dương lịch: ${cal.todaySolar}`;
+    }
+    if (cal.todayLunar) {
+      lunarEl.textContent = `🌙 Âm lịch: ${cal.todayLunar}`;
+      calBox.style.display = "flex";
+    }
+  }
+
+  function populateDepartments(items) {
+    const select = document.getElementById("dept-filter");
+    select.innerHTML = '<option value="ALL">Tất cả Bộ phận hỗ trợ</option>';
+    const depts = [...new Set(items.map(item => item.department || "Khác"))].sort();
+    depts.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d;
+      opt.textContent = d;
+      select.appendChild(opt);
+    });
+  }
+
+  function populateMonths(items) {
+    const select = document.getElementById("month-filter");
+    select.innerHTML = '<option value="ALL">Tất cả các Tháng</option>';
+
+    const months = [...new Set(items.map(item => String(item.month ?? "").trim() || "Khác"))];
+
+    months.sort((a, b) => {
+      if (a === "Khác") return 1;
+      if (b === "Khác") return -1;
+      const numA = parseInt(a.replace(/\D/g, ""), 10);
+      const numB = parseInt(b.replace(/\D/g, ""), 10);
+      if (!isNaN(numA) &amp;&amp; !isNaN(numB) &amp;&amp; numA !== numB) return numA - numB;
+      return a.localeCompare(b, "vi");
+    });
+    
+    months.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m;
+      opt.textContent = m;
+      select.appendChild(opt);
+    });
+
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    const currentYear = now.getFullYear();
+
+    const matched =
+      months.find(m => new RegExp(`\\b0?${currentMonth}\\s*\\/\\s*${currentYear}\\b`).test(m)) ||
+      months.find(m => new RegExp(`^(?:tháng\\s*)?0?${currentMonth}`, "i").test(m.trim()));
+
+    select.value = matched || "ALL";
+  }
+
+  function filterCards() {
+    const keyword = (document.getElementById("search-input")?.value || "").toLowerCase();
+    const selectedDept = document.getElementById("dept-filter")?.value || "ALL";
+    const selectedMonth = document.getElementById("month-filter")?.value || "ALL";
+
+    const filtered = allItems.filter(item => {
+      const matchText =
+        String(item.title || "").toLowerCase().includes(keyword) ||
+        String(item.department || "").toLowerCase().includes(keyword);
+      const matchDept = selectedDept === "ALL" || (item.department || "Khác") === selectedDept;
+      const matchMonth = selectedMonth === "ALL" || (String(item.month ?? "").trim() || "Khác") === selectedMonth;
+      return matchText &amp;&amp; matchDept &amp;&amp; matchMonth;
+    });
+
+    renderCards(filtered, allItems.length);
+  }
+
+  function updateResultCount(shown, total) {
+    const countEl = document.getElementById("result-count");
+    if (!countEl) return;
+
+    if (total === 0) {
+      countEl.textContent = "Chưa có mục đăng ký nào.";
+      return;
+    }
+
+    countEl.textContent =
+      shown === total
+        ? `Đang hiển thị tất cả ${total} mục`
+        : `Đang hiển thị ${shown} / ${total} mục`;
+  }
+
+  function renderCards(items, total = allItems.length) {
+    const container = document.getElementById("cards-container");
+    container.innerHTML = "";
+    updateResultCount(items.length, total);
+
+    if (items.length === 0) {
+      container.innerHTML = "<p>Không tìm thấy nội dung đăng ký phù hợp.</p>";
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      let actionsHtml = "";
+      if (item.formUrl) {
+        actionsHtml += `<a href="${item.formUrl}" target="_blank" class="btn-link btn-form">📝 Đăng ký</a>`;
+      }
+      if (item.resultUrl &amp;&amp; item.resultUrl !== item.formUrl) {
+        actionsHtml += `<a href="${item.resultUrl}" target="_blank" class="btn-link btn-result">📊 Xem kết quả</a>`;
+      }
+
+      const monthText = String(item.month ?? "").trim();
+      card.innerHTML = `
+        <div>
+          <span class="badge">${item.department || "Khác"}</span>
+          ${monthText &amp;&amp; monthText !== "Khác" ? `<span class="badge" style="background:#e8f5e9;color:#2e7d32;margin-left:6px;">${monthText}</span>` : ""}
+          <div class="card-title">${item.title}</div>
+        </div>
+        <div class="card-actions">${actionsHtml}</div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function resetFilters() {
+    const searchEl = document.getElementById("search-input");
+    const deptEl = document.getElementById("dept-filter");
+    const monthEl = document.getElementById("month-filter");
+
+    if (searchEl) searchEl.value = "";
+    if (deptEl) deptEl.value = "ALL";
+    if (monthEl) monthEl.value = "ALL";
+
+    filterCards();
+  }
+</script>
+
 </body>
 </html>
