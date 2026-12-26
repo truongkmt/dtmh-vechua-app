@@ -40,7 +40,6 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { margin: 0; background-color: var(--bg); color: var(--text); line-height: 1.5; transition: background-color 0.2s, color 0.2s; }
 
-    /* Header */
     header {
       background: var(--primary); color: #fff; padding: 14px 20px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
@@ -50,7 +49,6 @@
     .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     header h1 { margin: 0; font-size: 1.25rem; }
 
-    /* Badge Lịch Âm / Dương */
     .calendar-badge {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -62,10 +60,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .calendar-badge span.lunar {
-      color: #ffe082;
-      font-weight: 600;
-    }
+    .calendar-badge span.lunar { color: #ffe082; font-weight: 600; }
 
     .user-info { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
     .btn-header {
@@ -74,19 +69,32 @@
     }
     .btn-header:hover { background: rgba(255,255,255,0.3); }
 
-    /* Login Box */
-    #login-section {
+    #login-section, #register-section {
       max-width: 400px; margin: 60px auto; background: var(--card-bg);
       padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
       border: 1px solid var(--border);
     }
-    #login-section h2 { margin-top: 0; color: var(--badge-text); text-align: center; }
+    #register-section { display: none; }
+    #login-section h2, #register-section h2 { margin-top: 0; color: var(--badge-text); text-align: center; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.95rem; }
-    .form-group input {
+    .form-group input, .form-group select {
       width: 100%; padding: 12px; border: 1px solid var(--input-border); border-radius: 8px;
       font-size: 1rem; background: var(--input-bg); color: var(--text);
     }
+    .password-wrapper { position: relative; display: flex; align-items: center; }
+    .password-wrapper input { padding-right: 44px; }
+    .toggle-password {
+      position: absolute; right: 10px; background: none; border: none; cursor: pointer;
+      font-size: 1.1rem; color: var(--muted-text); padding: 4px; line-height: 1;
+    }
+    .toggle-password:hover { color: var(--badge-text); }
+    .auth-switch { text-align: center; margin-top: 16px; font-size: 0.92rem; color: var(--muted-text); }
+    .auth-switch a { color: var(--badge-text); font-weight: 600; text-decoration: none; cursor: pointer; }
+    .auth-switch a:hover { text-decoration: underline; }
+    #register-message { font-size: 0.9rem; margin-top: 10px; text-align: center; }
+    .msg-error { color: #e53935; }
+    .msg-success { color: #2e7d32; }
     .btn-primary {
       width: 100%; padding: 12px; background: var(--primary); color: #fff;
       border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
@@ -94,10 +102,16 @@
     .btn-primary:hover { background: var(--primary-dark); }
     #login-error { color: #e53935; font-size: 0.9rem; margin-top: 10px; text-align: center; }
 
-    /* Main Content */
-    #main-section { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: none; }
+    #main-section { max-width: 1160px; margin: 24px auto; padding: 0 16px; display: none; }
 
-    /* Filter & Search Bar */
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .toolbar {
       display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
       background: var(--card-bg); padding: 16px; border-radius: 10px;
@@ -105,67 +119,86 @@
     }
     .toolbar input, .toolbar select {
       padding: 12px; border: 1px solid var(--input-border); border-radius: 8px;
-      font-size: 1rem; flex: 1; min-width: 220px; background: var(--input-bg); color: var(--text);
+      font-size: 1rem; flex: 1; min-width: 200px; background: var(--input-bg); color: var(--text);
     }
     .btn-reset {
-      padding: 12px 16px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 0.15s;
+      padding: 12px 16px; background: var(--badge-bg); color: var(--badge-text);
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
     }
-    .btn-reset:hover { opacity: 0.85; }
 
-    /* Grid Cards */
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .card {
       background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
       padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04); transition: transform 0.15s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .badge {
       display: inline-block; background: var(--badge-bg); color: var(--badge-text);
       padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px;
     }
-    .badge-month {
-      background: var(--month-badge-bg); color: var(--month-badge-text); margin-left: 6px;
-    }
+    .badge-month { background: var(--month-badge-bg); color: var(--month-badge-text); margin-left: 6px; }
     .card-title { font-size: 1.1rem; font-weight: 700; margin: 4px 0 16px; color: var(--text); }
     .card-actions { display: flex; gap: 10px; margin-top: auto; }
     .btn-link {
       flex: 1; text-align: center; padding: 10px 12px; border-radius: 8px;
-      text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
     }
     .btn-form { background: var(--primary); color: #fff; }
     .btn-result { background: #2e7d32; color: #fff; }
-    .btn-link:hover { opacity: 0.9; }
+
+    /* Admin User Table */
+    .table-wrap {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+      overflow-x: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.94rem; }
+    th { background: var(--badge-bg); color: var(--badge-text); font-weight: 700; }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pill-pending { background: #fff3cd; color: #856404; }
+    .pill-active { background: #d4edda; color: #155724; }
+    .pill-locked { background: #f8d7da; color: #721c24; }
+    .action-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 6px 10px; border: none; border-radius: 6px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; color: #fff;
+    }
+    .btn-edit { background: #1976d2; }
+    .btn-active { background: #2e7d32; }
+    .btn-lock { background: #ed6c02; }
+    .btn-reset-pw { background: #6a1b9a; }
+    .btn-del { background: #c62828; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+    .btn-secondary {
+      padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--badge-bg); color: var(--badge-text); font-weight: 600; cursor: pointer;
+    }
 
     .loader { text-align: center; padding: 40px; font-size: 1.1rem; color: var(--badge-text); }
-
-    .result-count {
-      margin: 0 0 14px;
-      font-size: 0.92rem;
-      color: var(--muted-text);
-      font-weight: 600;
-    }
+    .result-count { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted-text); font-weight: 600; }
   </style>
 </head>
 <body>
-
 <header>
   <div class="header-left">
     <h1>🪷 Cổng Đăng Ký &amp; Tra Cứu Nội Bộ</h1>
-    <div class="calendar-badge" id="calendar-display" style="display: flex;">
+    <div class="calendar-badge" id="calendar-display">
       <span id="solar-text"></span>
-      <span id="cal-sep" style="display: none;">•</span>
+      <span id="cal-sep">•</span>
       <span class="lunar" id="lunar-text"></span>
     </div>
   </div>
@@ -178,46 +211,268 @@
   </div>
 </header>
 
-<!-- MÀN HÌNH ĐĂNG NHẬP -->
 <div id="login-section">
   <h2>Đăng Nhập Hệ Thống</h2>
   <div class="form-group">
     <label for="username">Tên đăng nhập</label>
-    <input type="text" id="username" placeholder="Ví dụ: MHLN hoặc tt.huong86" onkeydown="if(event.key==='Enter') handleLogin()">
+    <input type="text" id="username" onkeydown="if(event.key==='Enter') handleLogin()">
   </div>
   <div class="form-group">
     <label for="password">Mật khẩu</label>
-    <input type="password" id="password" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') handleLogin()">
+    <div class="password-wrapper">
+      <input type="password" id="password" onkeydown="if(event.key==='Enter') handleLogin()">
+      <button type="button" class="toggle-password" onclick="togglePassword('password', this)">👁️</button>
+    </div>
   </div>
   <button type="button" class="btn-primary" id="btn-login" onclick="handleLogin()">Đăng Nhập</button>
   <div id="login-error"></div>
+  <div class="auth-switch">Chưa có tài khoản? <a onclick="switchAuth('register')">Đăng ký ngay</a></div>
 </div>
 
-<!-- MÀN HÌNH CHÍNH -->
+<div id="register-section">
+  <h2>Đăng Ký Tài Khoản</h2>
+  <div class="form-group">
+    <label for="reg-fullname">Họ và tên</label>
+    <input type="text" id="reg-fullname">
+  </div>
+  <div class="form-group">
+    <label for="reg-username">Tên đăng nhập</label>
+    <input type="text" id="reg-username">
+  </div>
+  <div class="form-group">
+    <label for="reg-password">Mật khẩu</label>
+    <div class="password-wrapper">
+      <input type="password" id="reg-password" placeholder="Tối thiểu 6 ký tự...">
+      <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">👁️</button>
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="reg-confirm-password">Xác nhận mật khẩu</label>
+    <div class="password-wrapper">
+      <input type="password" id="reg-confirm-password" placeholder="Nhập lại mật khẩu...">
+      <button type="button" class="toggle-password" onclick="togglePassword('reg-confirm-password', this)">👁️</button>
+    </div>
+  </div>
+  <button type="button" class="btn-primary" id="btn-register" onclick="handleRegister()">Đăng Ký</button>
+  <div id="register-message"></div>
+  <div class="auth-switch">Đã có tài khoản? <a onclick="switchAuth('login')">Đăng nhập</a></div>
+</div>
+
 <div id="main-section">
-  <div class="toolbar">
-    <input type="text"
-      id="search-input"
-      placeholder="🔍 Tìm tên nội dung đăng ký (ví dụ: cầu siêu, tu học, cúng dường...)"
-      oninput="filterCards()">
-    <select id="dept-filter" onchange="filterCards()">
-      <option value="ALL">Tất cả Bộ phận hỗ trợ</option>
-    </select>
-    <select id="month-filter" onchange="filterCards()">
-      <option value="ALL">Tất cả các Tháng</option>
-    </select>
-    <button type="button" class="btn-reset" onclick="resetFilters()">✕ Xóa bộ lọc</button>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" id="tab-links" role="tab" aria-selected="true" data-tab="links">📋 Danh sách đăng ký</button>
+    <button type="button" class="tab-btn" id="tab-users" role="tab" aria-selected="false" data-tab="users" style="display: none;">👥 Quản lý tài khoản</button>
   </div>
 
-  <div id="loading" class="loader">Đang tải danh sách biểu mẫu...</div>
-  <div id="result-count" class="result-count"></div>
-  <div class="grid" id="cards-container"></div>
+  <div id="panel-links" role="tabpanel">
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="🔍 Tìm tên nội dung đăng ký..." oninput="filterCards()">
+      <select id="dept-filter" onchange="filterCards()"><option value="ALL">Tất cả Bộ phận hỗ trợ</option></select>
+      <select id="month-filter" onchange="filterCards()"><option value="ALL">Tất cả các Tháng</option></select>
+      <button type="button" class="btn-reset" onclick="resetFilters()">✕ Xóa bộ lọc</button>
+    </div>
+    <div id="loading" class="loader">Đang tải danh sách biểu mẫu...</div>
+    <div id="result-count" class="result-count"></div>
+    <div class="grid" id="cards-container"></div>
+  </div>
+
+  <div id="panel-users" role="tabpanel" style="display: none;">
+    <div class="toolbar">
+      <input type="text" id="user-search" placeholder="🔍 Tìm theo username, họ tên hoặc quyền..." oninput="renderUsersTable()">
+      <select id="user-status-filter" onchange="renderUsersTable()">
+        <option value="ALL">Tất cả trạng thái</option>
+        <option value="pending">Chờ duyệt (pending)</option>
+        <option value="active">Đã kích hoạt (user / active / admin / LĐ)</option>
+        <option value="locked">Đã khóa (locked)</option>
+      </select>
+      <button type="button" class="btn-reset" id="btn-refresh-users" onclick="fetchUsers()">↻ Tải lại</button>
+    </div>
+    <div id="users-feedback" class="result-count"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tên đăng nhập</th>
+            <th>Họ và tên</th>
+            <th>Quyền / Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sửa tài khoản -->
+<div class="modal-backdrop" id="edit-user-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="modal-box">
+    <h3 id="edit-modal-title" style="margin-top:0;">Sửa tài khoản</h3>
+    <input type="hidden" id="edit-old-username">
+    <div class="form-group">
+      <label for="edit-username">Tên đăng nhập</label>
+      <input type="text" id="edit-username" onkeydown="if(event.key==='Enter') submitEditUser()">
+    </div>
+    <div class="form-group">
+      <label for="edit-fullname">Họ và tên</label>
+      <input type="text" id="edit-fullname" onkeydown="if(event.key==='Enter') submitEditUser()">
+    </div>
+    <div class="form-group">
+      <label for="edit-role">Quyền / Trạng thái (cột C)</label>
+      <select id="edit-role">
+        <option value="pending">pending (Chờ duyệt)</option>
+        <option value="user">user (Đã kích hoạt)</option>
+        <option value="active">active (Đã kích hoạt)</option>
+        <option value="LĐ">LĐ (Lãnh đạo)</option>
+        <option value="admin">admin (Quản trị)</option>
+        <option value="locked">locked (Khóa)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closeModal('edit-user-modal')">Hủy</button>
+      <button type="button" class="btn-sm btn-edit" style="padding:10px 16px;" onclick="submitEditUser()">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Reset mật khẩu -->
+<div class="modal-backdrop" id="reset-pw-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+  <div class="modal-box">
+    <h3 id="reset-modal-title" style="margin-top:0;">Reset mật khẩu</h3>
+    <p id="reset-pw-target" style="margin-top:0;color:var(--muted-text);"></p>
+    <div class="form-group">
+      <label for="reset-pw-input">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+      <input type="password" id="reset-pw-input" placeholder="Nhập mật khẩu mới..." onkeydown="if(event.key==='Enter') submitResetPassword()">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closeModal('reset-pw-modal')">Hủy</button>
+      <button type="button" class="btn-sm btn-reset-pw" style="padding:10px 16px;" onclick="submitResetPassword()">Xác nhận Reset</button>
+    </div>
+  </div>
 </div>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbwo5oWBYRr2qoFWl7f21waVrROKQUYcsCquOSwenFYIdH50ObtBXcugdmiyIgH-hVDUAw/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbwcQTFWYTU8FpTU61uJKxv6WqoFdLgON53LO6yHG-Az48g9HECEpahzSH7CC9a46s4QCw/exec";
   const THEME_KEY = "mhln_theme";
+  const TAB_STORAGE_KEY = "mhln_active_tab";
   let allItems = [];
+  let allUsers = [];
+  let currentUser = null;
+  let resetTargetUsername = "";
+
+  /* ===== Lịch Âm Việt Nam (thuật toán Hồ Ngọc Đức, GMT+7) ===== */
+  function jdFromDate(dd, mm, yy) {
+    const a = Math.floor((14 - mm) / 12);
+    const y = yy + 4800 - a;
+    const m = mm + 12 * a - 3;
+    let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+    if (jd < 2299161) {
+      jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+    }
+    return jd;
+  }
+  function getNewMoonDay(k, timeZone) {
+    const T = k / 1236.85;
+    const T2 = T * T;
+    const T3 = T2 * T;
+    const dr = Math.PI / 180;
+    let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    const deltat = T < -11
+      ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T3 * T
+      : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return Math.floor(Jd1 + C1 - deltat + 0.5 + timeZone / 24);
+  }
+  function getSunLongitude(dayNumber, timeZone) {
+    const T = (dayNumber - 2451545.5 - timeZone / 24) / 36525;
+    const T2 = T * T;
+    const dr = Math.PI / 180;
+    const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let DL = (1.91460 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    let L = (L0 + DL) * dr;
+    L = L - Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+    return Math.floor(L / Math.PI * 6);
+  }
+  function getLunarMonth11(yy, timeZone) {
+    const off = jdFromDate(31, 12, yy) - 2415021;
+    const k = Math.floor(off / 29.530588853);
+    let nm = getNewMoonDay(k, timeZone);
+    if (getSunLongitude(nm, timeZone) >= 9) nm = getNewMoonDay(k - 1, timeZone);
+    return nm;
+  }
+  function getLeapMonthOffset(a11, timeZone) {
+    const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let last = 0, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+    do {
+      last = arc; i++;
+      arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+    } while (arc !== last && i < 14);
+    return i - 1;
+  }
+  function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+    const dayNumber = jdFromDate(dd, mm, yy);
+    const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+    let monthStart = getNewMoonDay(k + 1, timeZone);
+    if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+    let a11 = getLunarMonth11(yy, timeZone);
+    let b11 = a11;
+    let lunarYear;
+    if (a11 >= monthStart) {
+      lunarYear = yy;
+      a11 = getLunarMonth11(yy - 1, timeZone);
+    } else {
+      lunarYear = yy + 1;
+      b11 = getLunarMonth11(yy + 1, timeZone);
+    }
+    const lunarDay = dayNumber - monthStart + 1;
+    const diff = Math.floor((monthStart - a11) / 29);
+    let lunarLeap = 0;
+    let lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+      if (diff >= leapMonthDiff) {
+        lunarMonth = diff + 10;
+        if (diff === leapMonthDiff) lunarLeap = 1;
+      }
+    }
+    if (lunarMonth > 12) lunarMonth -= 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
+  }
+  function getVietnameseLunarDate(date = new Date()) {
+    const d = date.getDate();
+    const m = date.getMonth() + 1;
+    const y = date.getFullYear();
+    const l = convertSolar2Lunar(d, m, y, 7);
+    const leapText = l.leap ? " (nhuận)" : "";
+    return `Âm lịch: ${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")}${leapText} - Năm ${l.year}`;
+  }
+  function updateCalendarBadge(solarText, lunarText) {
+    const solarEl = document.getElementById("solar-text");
+    const lunarEl = document.getElementById("lunar-text");
+    const sepEl = document.getElementById("cal-sep");
+    if (solarEl && solarText) solarEl.textContent = solarText;
+    if (lunarEl && lunarText) lunarEl.textContent = lunarText;
+    if (sepEl) sepEl.style.display = (solarText && lunarText) ? "inline" : "none";
+  }
+
+  function isAdminOrLeader(user) {
+    const r = String(user?.role || "").trim().toLowerCase();
+    return ["admin", "lđ", "ld", "lãnh đạo", "lanh dao"].includes(r);
+  }
 
   function applyTheme(theme) {
     const isDark = theme === "dark";
@@ -226,262 +481,396 @@
     if (btn) btn.textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
     localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
   }
-
-  function toggleTheme() {
-    const isDark = document.body.classList.contains("dark-mode");
-    applyTheme(isDark ? "light" : "dark");
+  function toggleTheme() { applyTheme(document.body.classList.contains("dark-mode") ? "light" : "dark"); }
+  function togglePassword(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.type = el.type === "password" ? "text" : "password";
+    if (btn) btn.textContent = el.type === "password" ? "👁️" : "🙈";
+  }
+  function switchAuth(mode) {
+    document.getElementById("login-section").style.display = mode === "register" ? "none" : "block";
+    document.getElementById("register-section").style.display = mode === "register" ? "block" : "none";
   }
 
-  window.onload = () => {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme) {
-      applyTheme(savedTheme);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      applyTheme("dark");
-    } else {
-      applyTheme("light");
-    }
+  function getRequestedTabFromUrlOrHash() {
+    const hashTab = String(location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    if (hashTab === "users" || hashTab === "quan-ly-tai-khoan") return "users";
+    const params = new URLSearchParams(location.search);
+    const qTab = String(params.get("tab") || "").trim().toLowerCase();
+    if (qTab === "users") return "users";
+    const saved = String(localStorage.getItem(TAB_STORAGE_KEY) || "").trim().toLowerCase();
+    return saved === "users" ? "users" : "links";
+  }
 
-    const now = new Date();
-    const d = String(now.getDate()).padStart(2, "0");
-    const m = String(now.getMonth() + 1).padStart(2, "0");
-    const y = now.getFullYear();
-    const solarEl = document.getElementById("solar-text");
-    if (solarEl) {
-      solarEl.textContent = `📅 Dương lịch: ${d}/${m}/${y}`;
-    }
+  function switchTab(tab, options = {}) {
+    const canManageUsers = isAdminOrLeader(currentUser);
+    const isUsers = tab === "users" && canManageUsers;
+    const tabLinks = document.getElementById("tab-links");
+    const tabUsers = document.getElementById("tab-users");
 
-    const savedUser = localStorage.getItem("mhln_user");
-    if (savedUser) {
-      try {
-        showMainApp(JSON.parse(savedUser));
-      } catch (e) {
-        localStorage.removeItem("mhln_user");
+    tabLinks.classList.toggle("active", !isUsers);
+    tabLinks.setAttribute("aria-selected", String(!isUsers));
+    tabUsers.classList.toggle("active", isUsers);
+    tabUsers.setAttribute("aria-selected", String(isUsers));
+
+    document.getElementById("panel-links").style.display = isUsers ? "none" : "block";
+    document.getElementById("panel-users").style.display = isUsers ? "block" : "none";
+
+    if (options.persist !== false && canManageUsers) {
+      localStorage.setItem(TAB_STORAGE_KEY, isUsers ? "users" : "links");
+      if (options.updateHash !== false) {
+        const nextHash = isUsers ? "#users" : "";
+        if (location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash || (location.pathname + location.search));
+        }
       }
     }
-  };
+
+    if (isUsers) fetchUsers();
+  }
+
+  function bindTabEvents() {
+    const tabsContainer = document.querySelector(".tabs");
+    if (!tabsContainer || tabsContainer.dataset.bound === "1") return;
+    tabsContainer.dataset.bound = "1";
+
+    tabsContainer.addEventListener("click", (event) => {
+      const btn = event.target.closest(".tab-btn[data-tab]");
+      if (!btn) return;
+      const targetTab = btn.dataset.tab;
+      if (targetTab === "users" && !isAdminOrLeader(currentUser)) {
+        alert("Tài khoản hiện tại không có quyền truy cập tab Quản lý tài khoản.");
+        return;
+      }
+      switchTab(targetTab);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (event) => {
+        if (event.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (!currentUser) return;
+      switchTab(getRequestedTabFromUrlOrHash(), { updateHash: false });
+    });
+  }
+
+  async function handleRegister() {
+    const fullname = document.getElementById("reg-fullname").value.trim();
+    const username = document.getElementById("reg-username").value.trim();
+    const password = document.getElementById("reg-password").value.trim();
+    const confirmPassword = document.getElementById("reg-confirm-password").value.trim();
+    const msgEl = document.getElementById("register-message");
+    if (!fullname || !username || !password || !confirmPassword) {
+      msgEl.className = "msg-error"; msgEl.textContent = "Vui lòng nhập đầy đủ thông tin."; return;
+    }
+    if (password.length < 6) {
+      msgEl.className = "msg-error"; msgEl.textContent = "Mật khẩu phải có tối thiểu 6 ký tự."; return;
+    }
+    if (password !== confirmPassword) {
+      msgEl.className = "msg-error"; msgEl.textContent = "Mật khẩu xác nhận không khớp."; return;
+    }
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "register", fullname, username, password })
+    });
+    const data = await res.json();
+    if (data.status === "success") {
+      msgEl.className = "msg-success";
+      msgEl.textContent = data.message || "Đăng ký thành công! Tài khoản đang chờ Admin hoặc Lãnh đạo duyệt mở khóa.";
+      document.getElementById("username").value = username;
+      document.getElementById("reg-password").value = "";
+      document.getElementById("reg-confirm-password").value = "";
+      setTimeout(() => switchAuth("login"), 3500);
+    } else {
+      msgEl.className = "msg-error";
+      msgEl.textContent = data.message || "Đăng ký không thành công.";
+    }
+  }
 
   async function handleLogin() {
     const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value.trim();
     const errorEl = document.getElementById("login-error");
-    const btn = document.getElementById("btn-login");
-
-    if (!username || !password) {
-      errorEl.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "Đang kiểm tra...";
-    errorEl.textContent = "";
-
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "login", username, password })
-      });
-      const data = await res.json();
-
-      if (data.status === "success") {
-        localStorage.setItem("mhln_user", JSON.stringify(data.user));
-        showMainApp(data.user);
-      } else {
-        errorEl.textContent = data.message || "Sai tên đăng nhập hoặc mật khẩu!";
-      }
-    } catch (err) {
-      errorEl.textContent = "Lỗi kết nối máy chủ. Vui lòng thử lại!";
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Đăng Nhập";
+    if (!username || !password) { errorEl.textContent = "Vui lòng nhập đầy đủ thông tin."; return; }
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "login", username, password })
+    });
+    const data = await res.json();
+    if (data.status === "success") {
+      localStorage.setItem("mhln_user", JSON.stringify(data.user));
+      showMainApp(data.user);
+    } else {
+      errorEl.textContent = data.message || "Sai tên đăng nhập hoặc mật khẩu!";
     }
   }
 
   function showMainApp(user) {
+    currentUser = user;
+    bindTabEvents();
     document.getElementById("login-section").style.display = "none";
+    document.getElementById("register-section").style.display = "none";
     document.getElementById("main-section").style.display = "block";
     document.getElementById("user-header").style.display = "flex";
-    document.getElementById("welcome-text").textContent = `Xin chào, ${user.fullname}`;
+    document.getElementById("welcome-text").textContent = `Xin chào, ${user.fullname} (${user.role || "user"})`;
+
+    const canManageUsers = isAdminOrLeader(user);
+    document.getElementById("tab-users").style.display = canManageUsers ? "inline-block" : "none";
+
     fetchLinks();
+    const initialTab = getRequestedTabFromUrlOrHash();
+    if (initialTab === "users" && canManageUsers) {
+      switchTab("users", { updateHash: false });
+    } else {
+      switchTab("links", { persist: false, updateHash: false });
+    }
   }
 
   function logout() {
     localStorage.removeItem("mhln_user");
+    localStorage.removeItem(TAB_STORAGE_KEY);
     location.reload();
   }
 
   async function fetchLinks() {
     const loadingEl = document.getElementById("loading");
     loadingEl.style.display = "block";
-
-    try {
-      const res = await fetch(`${API_URL}?action=getLinks`);
-      const payload = await res.json();
-
-      if (payload && payload.status === "success") {
-        allItems = Array.isArray(payload.data) ? payload.data : [];
-        try {
-          renderCalendar(payload.calendar);
-        } catch (calErr) {
-          console.warn("Calendar render warning:", calErr);
-        }
-        populateDepartments(allItems);
-        populateMonths(allItems);
-        filterCards();
-      } else {
-        loadingEl.textContent = (payload && payload.message) || "Không thể tải dữ liệu.";
-        return;
-      }
-    } catch (err) {
-      console.error("fetchLinks error:", err);
-      loadingEl.textContent = "Không thể tải dữ liệu. Vui lòng tải lại trang.";
-      return;
-    }
-
+    const res = await fetch(`${API_URL}?action=getLinks`);
+    const payload = await res.json();
     loadingEl.style.display = "none";
-  }
-
-  function renderCalendar(cal) {
-    if (!cal) return;
-    const calBox = document.getElementById("calendar-display");
-    const solarEl = document.getElementById("solar-text");
-    const lunarEl = document.getElementById("lunar-text");
-    const sepEl = document.getElementById("cal-sep");
-
-    if (cal.todaySolar) {
-      solarEl.textContent = `📅 Dương lịch: ${cal.todaySolar}`;
-    }
-    if (cal.todayLunar) {
-      lunarEl.textContent = `🌙 Âm lịch: ${cal.todayLunar}`;
-      sepEl.style.display = "inline";
-      calBox.style.display = "flex";
+    if (payload.status === "success") {
+      if (payload.calendar) {
+        const solarStr = payload.calendar.todaySolar ? `📅 Dương lịch: ${payload.calendar.todaySolar}` : "";
+        const lunarStr = payload.calendar.todayLunar
+          ? (payload.calendar.todayLunar.toLowerCase().startsWith("âm lịch")
+              ? payload.calendar.todayLunar
+              : `🌙 ${payload.calendar.todayLunar}`)
+          : getVietnameseLunarDate(new Date());
+        updateCalendarBadge(solarStr, lunarStr);
+      }
+      allItems = payload.data || [];
+      populateDepartments(allItems);
+      populateMonths(allItems);
+      filterCards();
     }
   }
 
   function populateDepartments(items) {
     const select = document.getElementById("dept-filter");
     select.innerHTML = '<option value="ALL">Tất cả Bộ phận hỗ trợ</option>';
-    const depts = [...new Set(items.map(item => item.department || "Khác"))].sort();
-    depts.forEach(d => {
-      const opt = document.createElement("option");
-      opt.value = d;
-      opt.textContent = d;
-      select.appendChild(opt);
+    [...new Set(items.map(i => i.department || "Khác"))].sort().forEach(d => {
+      const opt = document.createElement("option"); opt.value = d; opt.textContent = d; select.appendChild(opt);
     });
   }
 
   function populateMonths(items) {
     const select = document.getElementById("month-filter");
     select.innerHTML = '<option value="ALL">Tất cả các Tháng</option>';
-
-    const months = [...new Set(items.map(item => String(item.month ?? "").trim() || "Khác"))];
-
-    months.sort((a, b) => {
-      if (a === "Khác") return 1;
-      if (b === "Khác") return -1;
-      const numA = parseInt(a.replace(/\D/g, ""), 10);
-      const numB = parseInt(b.replace(/\D/g, ""), 10);
-      if (!isNaN(numA) && !isNaN(numB) && numA !== numB) return numA - numB;
-      return a.localeCompare(b, "vi");
-    });
-
+    const months = [...new Set(items.map(i => String(i.month ?? "").trim() || "Khác"))];
     months.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = m;
-      opt.textContent = m;
-      select.appendChild(opt);
+      const opt = document.createElement("option"); opt.value = m; opt.textContent = m; select.appendChild(opt);
     });
-
-    const now = new Date();
-    const currentMonth = now.getMonth() + 1;
-    const currentYear = now.getFullYear();
-
-    const matched =
-      months.find(m => new RegExp(`\\b0?${currentMonth}\\s*\\/\\s*${currentYear}\\b`).test(m)) ||
-      months.find(m => new RegExp(`^(?:tháng\\s*)?0?${currentMonth}`, "i").test(m.trim()));
-
-    select.value = matched || "ALL";
   }
 
   function filterCards() {
-    const keyword = (document.getElementById("search-input")?.value || "").toLowerCase();
-    const selectedDept = document.getElementById("dept-filter")?.value || "ALL";
-    const selectedMonth = document.getElementById("month-filter")?.value || "ALL";
-
-    const filtered = allItems.filter(item => {
-      const matchText =
-        String(item.title || "").toLowerCase().includes(keyword) ||
-        String(item.department || "").toLowerCase().includes(keyword);
-      const matchDept = selectedDept === "ALL" || (item.department || "Khác") === selectedDept;
-      const matchMonth = selectedMonth === "ALL" || (String(item.month ?? "").trim() || "Khác") === selectedMonth;
-      return matchText && matchDept && matchMonth;
-    });
-
-    renderCards(filtered, allItems.length);
-  }
-
-  function updateResultCount(shown, total) {
-    const countEl = document.getElementById("result-count");
-    if (!countEl) return;
-
-    if (total === 0) {
-      countEl.textContent = "Chưa có mục đăng ký nào.";
-      return;
-    }
-
-    countEl.textContent =
-      shown === total
-        ? `Đang hiển thị tất cả ${total} mục`
-        : `Đang hiển thị ${shown} / ${total} mục`;
-  }
-
-  function renderCards(items, total = allItems.length) {
+    const kw = (document.getElementById("search-input").value || "").toLowerCase();
+    const dept = document.getElementById("dept-filter").value;
+    const month = document.getElementById("month-filter").value;
+    const filtered = allItems.filter(i =>
+      (String(i.title || "").toLowerCase().includes(kw) || String(i.department || "").toLowerCase().includes(kw)) &&
+      (dept === "ALL" || (i.department || "Khác") === dept) &&
+      (month === "ALL" || (String(i.month ?? "").trim() || "Khác") === month)
+    );
     const container = document.getElementById("cards-container");
     container.innerHTML = "";
-    updateResultCount(items.length, total);
-    if (items.length === 0) {
-      container.innerHTML = "<p>Không tìm thấy nội dung đăng ký phù hợp.</p>";
-      return;
-    }
-
-    items.forEach(item => {
+    document.getElementById("result-count").textContent = `Đang hiển thị ${filtered.length} / ${allItems.length} mục`;
+    filtered.forEach(item => {
       const card = document.createElement("div");
       card.className = "card";
-
-      let actionsHtml = "";
-      if (item.formUrl) {
-        actionsHtml += `<a href="${item.formUrl}" target="_blank" rel="noopener" class="btn-link btn-form">📝 Đăng ký</a>`;
-      }
-      if (item.resultUrl && item.resultUrl !== item.formUrl) {
-        actionsHtml += `<a href="${item.resultUrl}" target="_blank" rel="noopener" class="btn-link btn-result">📊 Xem kết quả</a>`;
-      }
-
-      const monthText = String(item.month ?? "").trim();
       card.innerHTML = `
         <div>
           <span class="badge">${item.department || "Khác"}</span>
-          ${monthText && monthText !== "Khác" ? `<span class="badge badge-month">${monthText}</span>` : ""}
+          <span class="badge badge-month">${item.month || "Khác"}</span>
           <div class="card-title">${item.title}</div>
         </div>
-        <div class="card-actions">${actionsHtml}</div>
-      `;
+        <div class="card-actions">
+          ${item.formUrl ? `<a href="${item.formUrl}" target="_blank" rel="noopener" class="btn-link btn-form">📝 Đăng ký</a>` : ""}
+          ${item.resultUrl && item.resultUrl !== item.formUrl ? `<a href="${item.resultUrl}" target="_blank" rel="noopener" class="btn-link btn-result">📊 Xem kết quả</a>` : ""}
+        </div>`;
       container.appendChild(card);
     });
   }
 
   function resetFilters() {
-    const searchEl = document.getElementById("search-input");
-    const deptEl = document.getElementById("dept-filter");
-    const monthEl = document.getElementById("month-filter");
-
-    if (searchEl) searchEl.value = "";
-    if (deptEl) deptEl.value = "ALL";
-    if (monthEl) monthEl.value = "ALL";
-
+    document.getElementById("search-input").value = "";
+    document.getElementById("dept-filter").value = "ALL";
+    document.getElementById("month-filter").value = "ALL";
     filterCards();
   }
-</script>
 
+  async function adminPost(payload) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        ...payload,
+        actorUsername: currentUser?.username || "",
+        actorRole: currentUser?.role || ""
+      })
+    });
+    return res.json();
+  }
+
+  async function fetchUsers() {
+    const fb = document.getElementById("users-feedback");
+    const refreshBtn = document.getElementById("btn-refresh-users");
+    if (refreshBtn) refreshBtn.disabled = true;
+    fb.className = "result-count";
+    fb.textContent = "Đang tải danh sách tài khoản...";
+    try {
+      const data = await adminPost({ action: "listUsers" });
+      if (data.status !== "success") {
+        fb.className = "msg-error";
+        fb.textContent = data.message || "Không thể tải danh sách tài khoản.";
+        return;
+      }
+      allUsers = data.users || [];
+      renderUsersTable();
+    } catch (err) {
+      fb.className = "msg-error";
+      fb.textContent = "Lỗi kết nối khi tải danh sách tài khoản.";
+    } finally {
+      if (refreshBtn) refreshBtn.disabled = false;
+    }
+  }
+
+  function statusPill(role) {
+    const r = String(role || "").trim().toLowerCase();
+    if (["pending", "chờ duyệt"].includes(r)) return `<span class="pill pill-pending">${role}</span>`;
+    if (["locked", "khóa"].includes(r)) return `<span class="pill pill-locked">${role}</span>`;
+    return `<span class="pill pill-active">${role || "user"}</span>`;
+  }
+
+  function renderUsersTable() {
+    const kw = (document.getElementById("user-search").value || "").toLowerCase();
+    const st = document.getElementById("user-status-filter").value;
+    const rows = allUsers.filter(u => {
+      const r = String(u.role || "").trim().toLowerCase();
+      const matchKw = String(u.username).toLowerCase().includes(kw) ||
+        String(u.fullname).toLowerCase().includes(kw) || r.includes(kw);
+      const isPending = ["pending", "chờ duyệt"].includes(r);
+      const isLocked = ["locked", "khóa"].includes(r);
+      const matchSt = st === "ALL" ||
+        (st === "pending" && isPending) ||
+        (st === "locked" && isLocked) ||
+        (st === "active" && !isPending && !isLocked);
+      return matchKw && matchSt;
+    });
+
+    document.getElementById("users-feedback").textContent = `Hiển thị ${rows.length} / ${allUsers.length} tài khoản`;
+    const tbody = document.getElementById("users-tbody");
+    tbody.innerHTML = rows.map((u, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${u.username}</strong></td>
+        <td>${u.fullname}</td>
+        <td>${statusPill(u.role)}</td>
+        <td>
+          <div class="action-row">
+            <button type="button" class="btn-sm btn-edit" onclick="openEditModal('${u.username}')">Sửa</button>
+            <button type="button" class="btn-sm btn-active" onclick="setUserStatus('${u.username}', 'active')">Active</button>
+            <button type="button" class="btn-sm btn-lock" onclick="setUserStatus('${u.username}', 'locked')">Khóa</button>
+            <button type="button" class="btn-sm btn-reset-pw" onclick="openResetPwModal('${u.username}')">Reset MK</button>
+            <button type="button" class="btn-sm btn-del" onclick="deleteUser('${u.username}')">Xóa</button>
+          </div>
+        </td>
+      </tr>`).join("");
+  }
+
+  function openEditModal(username) {
+    const u = allUsers.find(x => x.username === username);
+    if (!u) return;
+    document.getElementById("edit-old-username").value = u.username;
+    document.getElementById("edit-username").value = u.username;
+    document.getElementById("edit-fullname").value = u.fullname;
+    document.getElementById("edit-role").value = u.role || "user";
+    document.getElementById("edit-user-modal").classList.add("open");
+    document.getElementById("edit-username").focus();
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  async function submitEditUser() {
+    const oldUsername = document.getElementById("edit-old-username").value;
+    const username = document.getElementById("edit-username").value.trim();
+    const fullname = document.getElementById("edit-fullname").value.trim();
+    const role = document.getElementById("edit-role").value;
+    const data = await adminPost({ action: "updateUser", oldUsername, username, fullname, role });
+    alert(data.message || (data.status === "success" ? "Đã cập nhật." : "Lỗi."));
+    if (data.status === "success") {
+      if (currentUser && String(currentUser.username).toLowerCase() === String(oldUsername).toLowerCase()) {
+        currentUser = { ...currentUser, username: username || currentUser.username, fullname: fullname || currentUser.fullname, role };
+        localStorage.setItem("mhln_user", JSON.stringify(currentUser));
+        document.getElementById("welcome-text").textContent = `Xin chào, ${currentUser.fullname} (${currentUser.role || "user"})`;
+      }
+      closeModal("edit-user-modal");
+      fetchUsers();
+    }
+  }
+
+  async function setUserStatus(username, role) {
+    const data = await adminPost({ action: "updateUser", oldUsername: username, role });
+    alert(data.message || (data.status === "success" ? "Đã cập nhật trạng thái." : "Lỗi."));
+    if (data.status === "success") fetchUsers();
+  }
+
+  function openResetPwModal(username) {
+    resetTargetUsername = username;
+    document.getElementById("reset-pw-target").textContent = `Tài khoản: ${username}`;
+    document.getElementById("reset-pw-input").value = "";
+    document.getElementById("reset-pw-modal").classList.add("open");
+    document.getElementById("reset-pw-input").focus();
+  }
+
+  async function submitResetPassword() {
+    const newPassword = document.getElementById("reset-pw-input").value.trim();
+    if (newPassword.length < 6) { alert("Mật khẩu mới tối thiểu 6 ký tự."); return; }
+    const data = await adminPost({ action: "resetPassword", username: resetTargetUsername, newPassword });
+    alert(data.message || (data.status === "success" ? "Đã reset mật khẩu." : "Lỗi."));
+    if (data.status === "success") closeModal("reset-pw-modal");
+  }
+
+  async function deleteUser(username) {
+    if (!confirm(`Xóa tài khoản "${username}"? Hành động này không thể hoàn tác.`)) return;
+    const data = await adminPost({ action: "deleteUser", username });
+    alert(data.message || (data.status === "success" ? "Đã xóa tài khoản." : "Lỗi."));
+    if (data.status === "success") fetchUsers();
+  }
+
+  window.onload = () => {
+    const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    applyTheme(savedTheme);
+    bindTabEvents();
+    const now = new Date();
+    const solarText = `📅 Dương lịch: ${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+    const lunarText = `🌙 ${getVietnameseLunarDate(now)}`;
+    updateCalendarBadge(solarText, lunarText);
+    const savedUser = localStorage.getItem("mhln_user");
+    if (savedUser) {
+      try { showMainApp(JSON.parse(savedUser)); } catch (e) { localStorage.removeItem("mhln_user"); }
+    }
+  };
+</script>
 </body>
 </html>
