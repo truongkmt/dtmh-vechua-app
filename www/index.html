@@ -230,11 +230,11 @@
   <h2>Đăng Ký Tài Khoản</h2>
   <div class="form-group">
     <label for="reg-fullname">Họ và tên</label>
-    <input type="text" id="reg-fullname">
+    <input type="text" id="reg-fullname" placeholder="Ví dụ: Nguyễn Thị Nga">
   </div>
   <div class="form-group">
     <label for="reg-username">Tên đăng nhập</label>
-    <input type="text" id="reg-username">
+    <input type="text" id="reg-username" placeholder="Ví dụ: nt.nga65">
   </div>
   <div class="form-group">
     <label for="reg-password">Mật khẩu</label>
@@ -350,7 +350,7 @@
 </div>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbz3DRzg-D72PTpB1tm_3XlM6yHbFAfMI0byIR_e12K9iDviNeJP0VPN-kXc8sYqQNBGSg/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbzkWGpxHSMOZgICDOBAEyZgdbjMf0ze0Oqj-zjrG9ysbGwOhSB4zSU1o7W2T48EWKU/exec";
   const THEME_KEY = "mhln_theme";
   const TAB_STORAGE_KEY = "mhln_active_tab";
   let allItems = [];
@@ -462,7 +462,7 @@
     const l = convertSolar2Lunar(d, m, y, 7);
     const leapText = l.leap ? " (nhuận)" : "";
     const canChiYear = getYearCanChi(l.year);
-    return `Âm lịch: ${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")}${leapText} - Năm ${canChiYear} (${l.year})`;
+    return `Âm lịch: ${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")}${leapText}  - Năm ${canChiYear} (${l.year})`;
   }
   function formatSolarDate(date = new Date()) {
     return `📅 Dương lịch: ${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}/${date.getFullYear()}`;
