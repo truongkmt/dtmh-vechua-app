@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cổng Thông Tin Đăng Ký &amp; Tra Cứu - Đạo Tràng</title>
+  <title>Cổng Thông Tin Đăng Ký & Tra Cứu - Đạo Tràng</title>
   <style>
     :root {
       --primary: #8b5a2b;
@@ -104,7 +104,6 @@
 
     #main-section { max-width: 1160px; margin: 24px auto; padding: 0 16px; display: none; }
 
-    /* Tabs */
     .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab-btn {
       padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
@@ -147,7 +146,6 @@
     .btn-form { background: var(--primary); color: #fff; }
     .btn-result { background: #2e7d32; color: #fff; }
 
-    /* Admin User Table */
     .table-wrap {
       background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
       overflow-x: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
@@ -172,7 +170,6 @@
     .btn-reset-pw { background: #6a1b9a; }
     .btn-del { background: #c62828; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 999;
@@ -195,7 +192,7 @@
 <body>
 <header>
   <div class="header-left">
-    <h1>🪷 Cổng Đăng Ký &amp; Tra Cứu Nội Bộ</h1>
+    <h1>🪷 Cổng Đăng Ký & Tra Cứu Nội Bộ</h1>
     <div class="calendar-badge" id="calendar-display">
       <span id="solar-text"></span>
       <span id="cal-sep">•</span>
@@ -353,13 +350,16 @@
 </div>
 
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbwcQTFWYTU8FpTU61uJKxv6WqoFdLgON53LO6yHG-Az48g9HECEpahzSH7CC9a46s4QCw/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbz3DRzg-D72PTpB1tm_3XlM6yHbFAfMI0byIR_e12K9iDviNeJP0VPN-kXc8sYqQNBGSg/exec";
   const THEME_KEY = "mhln_theme";
   const TAB_STORAGE_KEY = "mhln_active_tab";
   let allItems = [];
   let allUsers = [];
   let currentUser = null;
   let resetTargetUsername = "";
+
+  const CAN = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+  const CHI = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
 
   /* ===== Lịch Âm Việt Nam (thuật toán Hồ Ngọc Đức, GMT+7) ===== */
   function jdFromDate(dd, mm, yy) {
@@ -452,21 +452,31 @@
     if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
     return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap };
   }
+  function getYearCanChi(year) {
+    return `${CAN[year % 10]} ${CHI[year % 12]}`;
+  }
   function getVietnameseLunarDate(date = new Date()) {
     const d = date.getDate();
     const m = date.getMonth() + 1;
     const y = date.getFullYear();
     const l = convertSolar2Lunar(d, m, y, 7);
     const leapText = l.leap ? " (nhuận)" : "";
-    return `Âm lịch: ${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")}${leapText} - Năm ${l.year}`;
+    const canChiYear = getYearCanChi(l.year);
+    return `Âm lịch: ${String(l.day).padStart(2, "0")}/${String(l.month).padStart(2, "0")}${leapText} - Năm ${canChiYear} (${l.year})`;
+  }
+  function formatSolarDate(date = new Date()) {
+    return `📅 Dương lịch: ${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}/${date.getFullYear()}`;
   }
   function updateCalendarBadge(solarText, lunarText) {
+    const now = new Date();
+    const finalSolar = String(solarText || "").trim() || formatSolarDate(now);
+    const finalLunar = String(lunarText || "").trim() || `🌙 ${getVietnameseLunarDate(now)}`;
     const solarEl = document.getElementById("solar-text");
     const lunarEl = document.getElementById("lunar-text");
     const sepEl = document.getElementById("cal-sep");
-    if (solarEl && solarText) solarEl.textContent = solarText;
-    if (lunarEl && lunarText) lunarEl.textContent = lunarText;
-    if (sepEl) sepEl.style.display = (solarText && lunarText) ? "inline" : "none";
+    if (solarEl) solarEl.textContent = finalSolar;
+    if (lunarEl) lunarEl.textContent = finalLunar;
+    if (sepEl) sepEl.style.display = (finalSolar && finalLunar) ? "inline" : "none";
   }
 
   function isAdminOrLeader(user) {
@@ -647,23 +657,30 @@
   async function fetchLinks() {
     const loadingEl = document.getElementById("loading");
     loadingEl.style.display = "block";
-    const res = await fetch(`${API_URL}?action=getLinks`);
-    const payload = await res.json();
-    loadingEl.style.display = "none";
-    if (payload.status === "success") {
-      if (payload.calendar) {
-        const solarStr = payload.calendar.todaySolar ? `📅 Dương lịch: ${payload.calendar.todaySolar}` : "";
-        const lunarStr = payload.calendar.todayLunar
-          ? (payload.calendar.todayLunar.toLowerCase().startsWith("âm lịch")
-              ? payload.calendar.todayLunar
-              : `🌙 ${payload.calendar.todayLunar}`)
-          : getVietnameseLunarDate(new Date());
+    updateCalendarBadge("", "");
+    try {
+      const res = await fetch(`${API_URL}?action=getLinks`);
+      const payload = await res.json();
+      if (payload.status === "success") {
+        const cal = payload.calendar || {};
+        const solarStr = cal.todaySolar ? `📅 Dương lịch: ${cal.todaySolar}` : formatSolarDate(new Date());
+        const rawLunar = String(cal.todayLunar || "").trim();
+        const lunarStr = rawLunar
+          ? (rawLunar.toLowerCase().startsWith("âm lịch") || rawLunar.startsWith("🌙") ? rawLunar : `🌙 ${rawLunar}`)
+          : `🌙 ${getVietnameseLunarDate(new Date())}`;
         updateCalendarBadge(solarStr, lunarStr);
+
+        allItems = payload.data || [];
+        populateDepartments(allItems);
+        populateMonths(allItems);
+        filterCards();
+      } else {
+        document.getElementById("result-count").textContent = payload.message || "Không thể tải danh sách biểu mẫu.";
       }
-      allItems = payload.data || [];
-      populateDepartments(allItems);
-      populateMonths(allItems);
-      filterCards();
+    } catch (err) {
+      document.getElementById("result-count").textContent = "Lỗi kết nối khi tải danh sách biểu mẫu (đang hiển thị lịch cục bộ).";
+    } finally {
+      loadingEl.style.display = "none";
     }
   }
 
@@ -862,10 +879,7 @@
     const savedTheme = localStorage.getItem(THEME_KEY) || "light";
     applyTheme(savedTheme);
     bindTabEvents();
-    const now = new Date();
-    const solarText = `📅 Dương lịch: ${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
-    const lunarText = `🌙 ${getVietnameseLunarDate(now)}`;
-    updateCalendarBadge(solarText, lunarText);
+    updateCalendarBadge("", "");
     const savedUser = localStorage.getItem("mhln_user");
     if (savedUser) {
       try { showMainApp(JSON.parse(savedUser)); } catch (e) { localStorage.removeItem("mhln_user"); }
